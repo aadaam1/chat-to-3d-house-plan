@@ -30,6 +30,7 @@ If your assistant cannot fetch the repository, [download it as a ZIP](https://gi
 - **Plans that show how you would live there**, with furniture, doors that swing, and the ways people walk
 - **A second look for anything strange**: how the fridge opens, what stands in front of a window, whether you can reach everything
 - **A 3D model** you can turn, cut open and stand inside, with the sun of any month and hour
+- **A checklist for the plot**, before anything is drawn: what may be built, how houses look there, slope, limits, energy rules, heating, connections and builders nearby
 - **Your surroundings**, traced from a satellite picture, with the sun your neighbours take
 - **A check of every room**: space to cook, to pull out a chair, to get out of the bath, to walk past the bed
 - **A simulated year**: which rooms are dark, how each fares by the European daylight standard, which get too hot, what insulation or brick would change
@@ -56,6 +57,23 @@ python3 -m houseplan edit cottage.json
 ![The stove is dragged in front of a window, and the room check says at once that it blocks light and leaves no room to load it](docs/editor.gif)
 
 Drag walls, windows and furniture on the plan. The 3D view follows, and each room says what works and what does not. **Furnish it** fills an empty room, and **Make the PDF** prints the study with Chrome, Edge or Chromium.
+
+## Before the first sketch
+
+What you know about the plot on the first day shapes the house. What turns up in the fifth round means drawing it again. So there is a list, and it works before there is any house:
+
+```sh
+python3 -m houseplan checklist cottage.json
+python3 -m houseplan checklist cottage.json --print
+```
+
+![The printed checklist of the demo plot, with answers, what they mean for the house, and lines to write on](docs/checklist.jpg)
+
+Your assistant asks you only what you alone can know. It looks up the rest: what may be built, whether there is a design guide, how the older houses nearby stand and which roofs they have, limits on the land, energy rules, builders. A few points only the municipality can answer, and the printed page is for that visit. Each answer is kept with its source and with **what it means for the house**.
+
+Building offices use words an English search will not find, so [one page](skills/plot-checklist/references/where-to-look.md) lists the right ones for Austria, Czechia, England, France, Germany, Hungary, Poland and Slovakia. More countries are welcome.
+
+If the ground slopes, say so in a sentence (`place cottage.json --falls "2 over 30 towards south-west"`) or let your assistant read the contours off a map. You learn how much falls away under the house and what that usually asks for. The drawings still show level ground.
 
 ## Does the layout work?
 
@@ -103,6 +121,7 @@ On the invented picture above, the four estimates came within 0.2 m of the true 
 | Skill | What it does with you |
 |---|---|
 | `house-study` | Goes from the first idea to a finished study |
+| `plot-checklist` | Finds out what matters about the plot before anything is drawn, and whom to ask |
 | `house-layout` | Designs and improves floor plans |
 | `house-review` | Lives in the plan for ten minutes and says what is strange |
 | `house-surroundings` | Reads satellite pictures and photos of the neighbourhood |
@@ -127,7 +146,7 @@ python3 -m houseplan place cottage.json --at "47.1, 14.2" --corners "47.1001, 14
 python3 -m houseplan place cottage.json --skip
 ```
 
-The country chooses a starting set of rules, the currency and the units. Sizes in the plan are then compared with those rules: ceiling heights, room areas, windows, doors, stairs, bedroom escape windows and distances to the boundary. Each rule names its source and section, and has a comfortable size beside it. `--skip` leaves all of it out and stops the questions.
+The country chooses a starting set of rules, the currency and the units. Sizes in the plan are then compared with those rules: ceiling heights, room areas, windows, doors, stairs, bedroom escape windows, distances to the boundary and, once you add them, the U-values of your energy rules. Each rule names its source and section, and has a comfortable size beside it. `--skip` leaves all of it out and stops the questions.
 
 Included are Czechia, Austria, Bavaria, Saxony, Poland, England, France, common European starting values and the model code most of the United States builds on. Rules differ by town and change often, so treat these as a start. For anywhere else, the `local-rules` skill looks for the official text with you, or takes the document you give it.
 
@@ -206,6 +225,7 @@ Windows and doors keep the same number, such as W3, in every drawing, list and f
 |---|---|
 | `new house.json` | Writes a first house to change from |
 | `edit house.json` | Opens the editor in your browser |
+| `checklist house.json` | Lists what to know about the plot, what is known and whom to ask. `--template` starts the file, `--print` makes a page to take along |
 | `place house.json` | Sets the plot, local rules, units and weather, and compares the plan with the rules |
 | `check house.json` | Checks the file, names the first mistake, and prints areas and U-values |
 | `rooms house.json` | Checks every room and the ways through the house. `--all` also shows what works |

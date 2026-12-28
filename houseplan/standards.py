@@ -33,6 +33,11 @@ RULES = {
     'boundary_blank': ('Distance from walls without openings to the boundary', 'm', 'least', None),
     'built_share': ('Share of the plot that is built on', '%', 'most', None),
     'top': ('Height of the roof above the ground', 'm', 'most', None),
+    'u_wall': ('Heat lost through outside walls', 'W/m²K', 'most', None),
+    'u_roof': ('Heat lost through the roof', 'W/m²K', 'most', None),
+    'u_floor': ('Heat lost through the ground floor', 'W/m²K', 'most', None),
+    'u_window': ('Heat lost through windows', 'W/m²K', 'most', None),
+    'u_door': ('Heat lost through outside doors', 'W/m²K', 'most', None),
 }
 
 

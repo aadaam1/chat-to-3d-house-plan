@@ -9,12 +9,12 @@ Work from one house file (JSON). Everything else is made from it: plans, elevati
 
 ## 1. Talk first
 
-Ask only what changes the first sketch, a few questions at a time:
+Start with the people, then the plot. Ask only what changes the first sketch, a few questions at a time:
 
 - Who will live there, and does anyone need step-free rooms?
 - How many bedrooms and bathrooms? Does anyone work from home?
 - About what size, and one storey or two?
-- Which way does the plot face, and where are the view, the road and any tall neighbours?
+- How would they like to heat? A stove, a boiler or a heat pump each need their own place.
 - Roughly how warm or cold is the climate? A latitude rounded to a whole degree is enough.
 - Budget range, if they want costs.
 - Do they have pictures? A satellite screenshot with its scale bar, photos of the neighbours, a sketch on paper, rooms they like.
@@ -23,11 +23,13 @@ Write the answers back as a brief of five to ten lines: must have, would like, c
 
 Say early that a house takes several rounds. The first version is there to disagree with.
 
-Then ask once about the place. Every answer is optional:
+Then the plot, **before the first sketch**. Use the `plot-checklist` skill. It covers what may be built, how houses look in that place, slope and contours, limits, neighbours, the way in, energy rules, heating, connections, soil and builders nearby. Most of it you look up yourself, and a few points only the municipality can answer.
 
-- Which country and region? This leads to local rules, prices and money.
-- Does the person have the plot's size, its corners or a point in decimal degrees? A point gives the sun and the weather. Corners give distances to the boundary.
-- Do they know their local rules, or have a document or a link?
+```sh
+python3 -m houseplan checklist cottage.json
+```
+
+Every answer is optional. What helps most at the start is the country and region, the size or corners of the plot, a point in decimal degrees for sun and weather, and any document or link they already have.
 
 Say that they can skip all of this. "Skip everything and just design" is a good answer: run `python3 -m houseplan place cottage.json --skip` and do not bring it up again.
 

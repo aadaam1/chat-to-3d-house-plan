@@ -394,7 +394,34 @@ def rule_sheet(rows, local):
     return f'<table class="words" style="font-size:{3.4 if len(rows) > 14 else 3.9}mm"><thead><tr><th style="width:84mm">Rule</th><th style="width:32mm">Asks for</th><th style="width:22mm">Here</th><th style="width:66mm">Tightest place</th><th style="width:26mm">Comfortable</th><th>Source</th></tr></thead><tbody>{body}</tbody></table>{note}{stale}'
 
 
-def sheets(house, folder, prices=None, local=None, systems=None):
+def plot_sheets(listed):
+    """What is known about the plot and what it means for the house, then what is still open. A page at a time."""
+    said, missing = [r for r in listed if r['state'] != 'open'], [r for r in listed if r['state'] == 'open']
+    sign = dict(known=('good', '✓'), assumed=('tight', '?'))
+    line = lambda r: (f'<tr><td><i class="mark {sign[r["state"]][0]}">{sign[r["state"]][1]}</i> {e(r["title"])}</td><td>{e(r["answer"])}</td><td>{e(r["means"]) or "–"}</td>'
+                      f'<td>{e(", ".join(v for v in (r["source"].get("name", ""), r["checked"].replace("-", "‑")) if v) or r["kind"])}</td></tr>')
+    head = '<table class="words" style="font-size:3.7mm"><thead><tr><th style="width:66mm">About</th><th>What is known</th><th style="width:114mm">What it means for the house</th><th style="width:58mm">From</th></tr></thead><tbody>'
+    # Rows differ in height, so a page takes as many as its lines allow.
+    whole = 46
+    pages, room = [[]], whole
+    for r in said:
+        lines = max(1, -(-len(r['answer']) // 76), -(-len(r['means']) // 60), -(-len(r['source'].get('name', '') + r['checked']) // 31)) + .6
+        if lines > room:
+            pages.append([])
+            room = whole
+        pages[-1].append(line(r))
+        room -= lines
+    rest = '<h3 style="margin-top:7mm">Still open</h3><ul class="checks" style="columns:2;column-gap:12mm">' + ''.join(f'<li style="break-inside:avoid"><i class="mark note">i</i><span><b>{e(r["title"])}.</b> {e(r["ask"])}</span></li>' for r in missing) + '</ul>' if missing else ''
+    need = 4 + sum(1 + len(r['title'] + r['ask']) // 95 for r in missing) / 2 * 1.15
+    out = [head + ''.join(p) + '</tbody></table>' for p in pages]
+    if rest and need <= room:
+        out[-1] += rest
+    elif rest:
+        out.append(rest)
+    return out
+
+
+def sheets(house, folder, prices=None, local=None, systems=None, checklist=None):
     """Yield (chapter, title, lead, body, figure at the top right) for each sheet after the cover."""
     local = local or blank()
     m, found = model(house), results(house, folder)
@@ -540,6 +567,10 @@ def sheets(house, folder, prices=None, local=None, systems=None):
             yield ('Cost', 'What it might cost', f'Amounts come from the drawings and prices from the price file{" for " + e(result["region"]) if result["region"] else ""}. Expect quotes to differ.', cost_sheet(result), '')
     if rows:
         yield ('Local rules', 'Sizes and local rules', f'Compared with: {e(SETS[local["based_on"]]["name"] if local["based_on"] in SETS else "the rules given for this place")}. This compares sizes only. It is not a permit check.', rule_sheet(rows, local), '')
+    # Only once someone has answered something. Files alone would make a page that says what the others show.
+    if checklist and not local['skipped'] and any(r['kind'] != 'from the files of the house' for r in checklist if r['state'] != 'open'):
+        for i, body in enumerate(plot_sheets(checklist)):
+            yield 'The plot', 'What is known about the plot' + (', continued' if i else ''), 'Collected before and while drawing. The drawings, light and heat take the ground as level.', body, ''
     settle = decisions(house, rooms, rows, local)
     listed = '<table class="words{}"><thead><tr><th style="width:62mm">About</th><th>What to settle</th><th style="width:86mm">Who can help</th></tr></thead><tbody>' + ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in settle) + '</tbody></table>'
     # A short list shares its sheet with the notes that follow.
@@ -561,13 +592,13 @@ def sheets(house, folder, prices=None, local=None, systems=None):
 <h3>Good next steps</h3><ul><li>Walk through the plan with everyone who will live there.</li><li>Ask the local planning office what the plot allows.</li><li>Have an engineer look at long spans, large openings and the ground.</li><li>Take the study to an architect as a clear brief.</li></ul></div></div>''', ''
 
 
-def document(house, folder, prices=None, local=None, systems=None):
+def document(house, folder, prices=None, local=None, systems=None, checklist=None):
     m = model(house)
     found = results(house, folder)
     facts = [('Heated floor', f'{m["facts"]["floor_m2"]:.0f} m²'), ('Rooms', m['facts']['rooms']), ('Windows', f'{m["facts"]["glass_m2"]:.0f} m²')]
     if found and not found['stale']:
         facts.append(('Heating a year', f'{found["heating"]:,} kWh'))
-    drawn = list(sheets(house, folder, prices, local, systems))
+    drawn = list(sheets(house, folder, prices, local, systems, checklist))
     first = {}
     for i, sheet in enumerate(drawn, 2):
         first.setdefault(sheet[0], i)
@@ -602,10 +633,10 @@ def browser():
     return next((p for p in places if p and Path(p).is_file()), None)
 
 
-def make(house, folder, out, prices=None, local=None, systems=None):
+def make(house, folder, out, prices=None, local=None, systems=None, checklist=None):
     """Write the PDF, or the page to print when no browser is found. Returns the file made."""
     out = Path(out)
-    text, tool = document(house, Path(folder), prices, local, systems), browser()
+    text, tool = document(house, Path(folder), prices, local, systems, checklist), browser()
     if not tool or out.suffix == '.html':
         out = out.with_suffix('.html')
         out.write_text(text, encoding='utf-8')

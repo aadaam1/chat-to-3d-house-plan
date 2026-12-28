@@ -13,11 +13,13 @@ import urllib.request
 
 import numpy as np
 
+from .ground import check_terrain, told as told_ground
 from .house import HouseError, edge_distance, inside, polygon_area
 from .rooms import use, width, within
 from .scene import rotation
 from .walk import walk
 from .standards import READ, RULES, SETS, find
+from .units import other
 
 KINDS = ('law', 'guidance', 'rule of thumb')
 SERVICE = 'https://re.jrc.ec.europa.eu/api/v5_3/tmy'
@@ -25,7 +27,7 @@ LIVED = ('living', 'bedroom', 'study', 'kitchen')
 
 
 def blank():
-    return dict(format=1, country='', region='', units='metric', skipped=False, based_on='', plot=None, rules={})
+    return dict(format=1, country='', region='', units='metric', skipped=False, based_on='', plot=None, terrain=None, rules={})
 
 
 def bad(text):
@@ -66,6 +68,8 @@ def check_local(local):
             bad('plot outline is a list of three or more [x, y] corners in metres, on the same axes as the house')
         if abs(polygon_area(p)) < 1:
             bad('the plot outline has no area')
+    if out['terrain'] is not None:
+        check_terrain(out['terrain'])
     return out
 
 
@@ -174,7 +178,10 @@ def heights(house, r):
     return h[np.isfinite(h)]
 
 
-def shown(v, unit):
+def shown(v, unit, us=False):
+    if unit == 'W/m²K':
+        v, unit, digits = other(v, unit, us, 2)
+        return f'{v:.{digits}f} {unit}'
     if unit == 'm':
         # Steps are set to the millimetre.
         return f'{v:.3f} m' if v < .5 and abs(v * 100 - round(v * 100)) > .05 else f'{v:.2f} m'
@@ -256,6 +263,10 @@ def compare(house, local):
         ground = [r for r in house.rooms if r['floor'] < lowest + 1.5]
         built = sum(r['area'] for r in ground) + sum(w.length * w.thickness for w in house.walls if w.base < lowest + 1.5)
         add('built_share', 100 * built / abs(polygon_area(plot)), 'All buildings drawn')
+    names = dict(wall='the outside walls', roof='the roof', floor='the ground floor', window='the windows', door='the outside doors')
+    for f in house.envelope['surfaces']:
+        if f['b'] in (-1, -2) and house.envelope['zones'][f['a']]['heated']:
+            add(f'u_{f["part"]}', f['U'], names[f['part']] + (f', {f["name"]}' if f['name'] != f['part'] else ''))
     from .drawing import roof_top
     add('top', roof_top(house) - house.site['ground_level'], 'The highest roof')
     out = []
@@ -263,18 +274,19 @@ def compare(house, local):
         if key in ('slope_share', 'slope_ignore'):
             continue
         label, unit, way, comfort = RULES[key]
-        seen, v, sign = found.get(key, []), r['value'], 1 if way == 'least' else -1
-        row = dict(key=key, label=label, need=f'{"at least" if sign > 0 else "at most"} {shown(v, unit)}', comfort=shown(comfort, unit) if comfort else '', kind=r.get('kind', 'law'),
+        seen, v, sign, us = found.get(key, []), r['value'], 1 if way == 'least' else -1, getattr(house, 'us', False)
+        row = dict(key=key, label=label, need=f'{"at least" if sign > 0 else "at most"} {shown(v, unit, us)}', comfort=shown(comfort, unit) if comfort else '', kind=r.get('kind', 'law'),
                    section=r.get('section', ''), notes=r.get('notes', ''), source=r.get('source', {}), checked=r.get('checked', ''))
         if not seen:
             why = 'No plot is drawn' if key.startswith(('boundary', 'built')) and plot is None else 'Nothing of this kind is drawn'
             out.append(dict(row, mark='note', found='', where=why, below=[]))
             continue
-        slack = .005 if unit == 'm' else .05
+        slack = .005 if unit in ('m', 'W/m²K') else .05
         below = [(a, w) for a, w in seen if sign * (a - v) < -slack]
         worst = min(seen, key=lambda s: sign * s[0])
-        many = len(below) > 1
-        out.append(dict(row, mark='poor' if below else 'good', found=shown(worst[0], unit), where=worst[1] + (f' and {len(below) - 1} more' if many else ''), below=[f'{w} {shown(a, unit)}' for a, w in below]))
+        # A part made one way is one thing to change, however many faces it has.
+        others = len({w for _, w in below}) - 1
+        out.append(dict(row, mark='poor' if below else 'good', found=shown(worst[0], unit, us), where=worst[1] + (f' and {others} more' if others > 0 else ''), below=[f'{w} {shown(a, unit, us)}' for a, w in below]))
     order = dict(poor=0, good=1, note=2)
     return sorted(out, key=lambda r: order[r['mark']])
 
@@ -320,6 +332,8 @@ def show(house, local, prices):
     out = [f'{house.name}' + (f', for {place}' if place else ', no place given')]
     if local['plot']:
         out.append(f'Plot {abs(polygon_area(local["plot"]["outline"])):,.0f} m²')
+    if local['terrain']:
+        out += told_ground(house, local['terrain'], local['plot'] and local['plot']['outline'])
     if local['skipped']:
         out.append('Local rules are skipped, so rooms are judged by comfort alone.')
     rows = compare(house, local) if local['rules'] else []
@@ -336,5 +350,5 @@ def show(house, local, prices):
         out.append('  This compares sizes only. It is not a permit check. Ask the local building office.')
     ask = open_questions(house, local, prices)
     if ask:
-        out += ['', 'Still open. Answer any of these, or use --skip to design without them.'] + [f'  {text}' for _, text in ask]
+        out += ['', 'Still open. Answer any of these, or use --skip to design without them.'] + [f'  {text}' for _, text in ask] + ['Slope, local style, energy rules, connections and more are in "houseplan checklist".']
     return '\n'.join(out)

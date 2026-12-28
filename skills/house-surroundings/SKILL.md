@@ -52,6 +52,8 @@ Open the picture large, in parts if you can. For each building that could shade 
 
 Trees: `at` is the middle of the crown and `across` its width in pixels. Give `height` if a photo shows it, and `evergreen` for conifers.
 
+**Contours.** If the map shows them, put a few into `heights`: `{"m": 312, "line": [[x, y], …]}` for a contour and `{"m": 313.5, "at": [x, y]}` for a spot height. Choose points on every side of the house. `place` then says how the ground falls.
+
 Do not trace what you cannot see. Write down what is unclear and ask.
 
 ## 4. Check it by eye

@@ -8,6 +8,8 @@ Thank you for looking in here. This project gets better mostly by meeting real h
 
 **Fix a rule for your country.** The sets in `houseplan/standards.py` name their source and section. If one is wrong or old, send the official text. New countries are welcome with the same care.
 
+**Tell us where to look in your country.** What is the plan called that says what may be built? Who answers questions before you apply? Is there a guide to how houses should look? Add a line to `skills/plot-checklist/references/where-to-look.md`, with links to official pages.
+
 **Try it with your assistant.** Say which one, what you asked, and where it got lost. Paste the part of the chat that went wrong, without private details.
 
 **Show a drawing to a professional.** If an architect, engineer or builder could not read or open something, say what they expected. Nobody has tried the IFC in Revit or ArchiCAD yet.

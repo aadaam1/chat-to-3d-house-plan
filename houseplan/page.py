@@ -226,9 +226,10 @@ class Editor:
             threading.Thread(target=self.year, args=(house,), daemon=True).start()
             return dict(started=True)
         if path == '/book':
+            from .__main__ import listed
             from .book import make
             from .systems import read_systems
-            out = make(self.load(), self.folder, self.study()[0], self.prices(), read_local(self.path), read_systems(self.path))
+            out = make(self.load(), self.folder, self.study()[0], self.prices(), read_local(self.path), read_systems(self.path), listed(self.path, self.load()))
             return dict(url='/study/' + out.name.replace(' ', '%20'), message=f'Saved as {out.name}' if out.suffix == '.pdf' else 'Open this page and print it to PDF')
         raise HouseError('Not known')
 

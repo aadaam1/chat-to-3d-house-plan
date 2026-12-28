@@ -23,12 +23,13 @@ STOREY, PLINTH = (2.5, 2.9, 3.3), (0, .3, .6)  # floor to floor, and the step up
 PITCH = (25, 35, 45)  # a pitched roof nobody has measured, degrees
 LEAVES = [4, 5, 6, 7, 8, 9, 10]
 
-START = dict(format=1, picture='', north=0, date=None, scale=None, known=None, house=None, plot=[], buildings=[], trees=[], written=[])
+START = dict(format=1, picture='', north=0, date=None, scale=None, known=None, house=None, plot=[], heights=[], buildings=[], trees=[], written=[])
 SCALE = {'from': None, 'to': None, 'metres': None, 'what': ''}
 KNOWN = {'from': None, 'to': None, 'height': None, 'what': ''}
 HOUSE = dict(at=None, point=None)
 BUILDING = dict(id=None, corners=None, outline=None, storeys=None, roof='flat', shadow=None, photo=None, height=None, how='', base=None)
 PHOTO = dict(top=None, px=None, metres=None, what='')
+LEVEL = dict(m=None, at=None, line=None)
 TREE = dict(id='', at=None, point=None, across=None, height=None, how='', evergreen=False)
 
 
@@ -244,6 +245,24 @@ def trace(house, data):
             notes.append(f'{t["id"] or f"Tree {i + 1}"}: no height given, so {height:.0f} m is assumed from its width')
     plot = [[round(float(v), 2) for v in picture.place(amounts(q, 2, 'plot'))] for q in data['plot']] if data['plot'] else []
     return near, trees, plot, notes, picture
+
+
+def terrain(house, data):
+    """Heights of the ground read off a map: single points, and contour lines with a point wherever they were traced."""
+    if not data['heights']:
+        return None
+    picture, out = Picture(data, house), []
+    if not picture.placed:
+        bad('say where the house stands before you read heights: "house": {"at": [x, y]}, or trace the plot')
+    for i, raw in enumerate(data['heights']):
+        h = take(raw, LEVEL, f'height {i + 1}')
+        if (h['at'] is None) == (h['line'] is None):
+            bad(f'height {i + 1}: give at for a point, or line for a contour, in pixels')
+        if h['line'] is not None and not isinstance(h['line'], list):
+            bad(f'height {i + 1}: line is a list of points')
+        z = float(amounts([h['m']], 1, f'height {i + 1} m')[0])
+        out += [[*(round(float(v), 2) for v in picture.place(amounts(q, 2, f'height {i + 1}'))), z] for q in (h['line'] if h['at'] is None else [h['at']])]
+    return dict(points=out, how=f'read off {data["picture"] or "a map"}')
 
 
 def merged(house, data, near, trees):

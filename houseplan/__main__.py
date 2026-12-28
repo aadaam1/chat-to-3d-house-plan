@@ -4,6 +4,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,22 +14,24 @@ from pathlib import Path
 import numpy as np
 
 from . import __version__
-from .around import START, around_file, merged, overlay, read_around, tell as tell_around, trace
+from .around import START, around_file, merged, overlay, read_around, tell as tell_around, terrain, trace
 from .bim import ifc
 from .book import make
+from .checklist import checklist_file, known, read_checklist, rows as points, sheet, show as show_checklist, start as start_checklist
 from .cost import blank, estimate, price_file, read_prices, show
 from .drawing import cuts, elevation, elevations, plan, section, site_plan, tags
 from .edit import CLIMATES, furnish, pretty, start, uneven
 from .export import dxf, obj
 from .facts import gather, read_facts
+from .ground import from_words
 from .heat import scenarios
 from .house import LOOKS, House, HouseError, load
 from .light import Tracer, solve
-from .local import apply_set, compare as compare_rules, degrees, fetch_weather, local_file, plot_from_corners, plot_from_size, read_local, show as show_place, write_local
+from .local import apply_set, compare as compare_rules, degrees, fetch_weather, local_file, middle, plot_from_corners, plot_from_size, read_local, show as show_place, write_local
 from .measure import areas, step_free, write_tables
 from .model import levels
 from .page import Editor, page, read_sketch
-from .pages import fill, inspect, look, photograph, pictures, printed
+from .pages import browser, fill, inspect, look, photograph, pictures, printed
 from .report import FILES, write
 from .review import plans, prompts, things
 from .rooms import advice, study
@@ -213,6 +216,8 @@ def place(args, house):
         at = at or centre
     elif args.plot:
         local['plot'] = dict(outline=plot_from_size(house, args.plot))
+    if args.falls:
+        local['terrain'] = from_words(house, args.falls, middle(house))
     if at:
         data = json.loads(json.dumps(house.data))
         # A tenth of a degree is about 10 km, plenty for the sun and the weather.
@@ -288,10 +293,54 @@ def around(args, house):
             local['plot'] = dict(outline=plot)
             write_local(args.house, local)
             print('The plot as traced is kept in the local file')
+        if traced['heights']:
+            local['terrain'] = terrain(house, traced)
+            write_local(args.house, local)
+            print('The heights as traced are kept in the local file. "place" says what they mean')
     tell(house)(tell_around(new, notes))
     drawn = overlay(new, traced, near, trees, picture, args.house.parent) if picture else None
     if drawn:
         print('Look at this before you trust it: ' + str(photograph(drawn, args.house.with_name(f'{args.house.stem} around'))))
+
+
+def listed(path, house=None):
+    """The checklist of the plot with everything known so far. Works before there is a house."""
+    files = systems_file(path), price_file(path)
+    return points(read_checklist(path), known(house, read_local(path), read_systems(path) if files[0].is_file() else None, read_prices(files[1]) if files[1] else None))
+
+
+def checklist(args):
+    """What is worth knowing about the plot, before and while a house is drawn."""
+    house, file, local = load(args.house) if args.house.is_file() else None, checklist_file(args.house), read_local(args.house)
+    if args.template:
+        if file.exists():
+            raise HouseError(f'{file.name} already exists')
+        file.write_text(json.dumps(start_checklist(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f'{file}\nHOUSE-FILE.md says what goes in it, and skills/plot-checklist/SKILL.md how to find the answers.\n')
+    name, us = house.name if house else args.house.stem.replace('-', ' ').capitalize(), local['units'] == 'us'
+    if house:
+        house.us = us
+    if local['skipped'] and not args.all and not args.print and not args.json:
+        print('Questions about the place are switched off for this house. Use --all to see the list anyway.')
+        return
+    own = listed(args.house, house)
+    if args.json:
+        print(json.dumps(own, ensure_ascii=False, indent=2))
+        return
+    print((words if us else str)(show_checklist(name, own, args.all)))
+    if args.print:
+        page_ = sheet(name, own, us)
+        page_ = re.sub(r'>[^<>]+<', lambda t: words(t[0]), page_) if us else page_
+        out = args.house.with_name(f'{args.house.stem} checklist.pdf')
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+            src = Path(temp) / 'checklist.html'
+            src.write_text(page_, encoding='utf-8')
+            if browser():
+                printed(src, out, temp)
+            else:
+                out = out.with_suffix('.html')
+                out.write_text(page_, encoding='utf-8')
+        print(f'\n{out}')
 
 
 def edit(args, folder):
@@ -388,7 +437,7 @@ def share(args, folder, house, prices):
     (out / '3D.html').write_text(page(house, folder, prices=prices), encoding='utf-8')
     make(house, folder, out / 'study.pdf', prices)
     print(f'{out}\nChanged in the copy: {", ".join(said) or "nothing"}.\nThese names can be read in it: {", ".join(names(data))}.')
-    print('Local rules, the plot, the systems file and any hand-drawn sketch are left out.')
+    print('Local rules, the plot, its checklist, the systems file and any hand-drawn sketch are left out.')
     print('Look through them before you pass it on. The sun, the shape of the house and any price region still hint at the wider area.')
 
 
@@ -423,7 +472,7 @@ def main(argv=None):
     p.add_argument('--version', action='version', version=__version__)
     sub = p.add_subparsers(dest='command', required=True)
     for name, text in (('new', 'write a first house file'), ('edit', 'change the layout in your browser'), ('review', 'pictures and plain facts for judging a plan with fresh eyes'), ('check', 'check the house file and measure it'),
-                       ('rooms', 'how each room works, and the ways through the house'), ('furnish', 'put furniture into empty rooms'), ('cost', 'estimate the cost from your own price file'), ('place', 'the plot, local building rules and weather'),
+                       ('rooms', 'how each room works, and the ways through the house'), ('furnish', 'put furniture into empty rooms'), ('cost', 'estimate the cost from your own price file'), ('place', 'the plot, local building rules and weather'), ('checklist', 'what is worth knowing about the plot before drawing, and what is still open'),
                        ('around', 'neighbours and trees from a traced satellite picture, and the sun they take'),
                        ('run', 'simulate a year'), ('status', 'say whether results still match the house'), ('draw', 'save drawings as SVG, plans for CAD, the house for BIM and 3D programs, and lists of windows, rooms and areas'),
                        ('view', 'make a 3D page to open or share'), ('book', 'make the study as a PDF'), ('systems', 'who lives there, heating, panels, rain and energy prices'), ('facts', 'write every number to one file, for pages made by hand'),
@@ -454,6 +503,7 @@ def main(argv=None):
             s.add_argument('--at', metavar='LAT,LON', help='where the plot is, in decimal degrees. Kept to a tenth of a degree')
             s.add_argument('--corners', metavar='"LAT,LON; LAT,LON; …"', help='corners of the plot in order. Only its shape in metres is kept')
             s.add_argument('--plot', metavar='30x45', help='size of the plot in metres, with the house in the middle')
+            s.add_argument('--falls', metavar='"2 over 30 towards south"', help='how the ground slopes: metres down, over how many metres, and which way')
             s.add_argument('--rules', choices=(*SETS, 'none'), help='start from a published set of rules')
             s.add_argument('--units', choices=('metric', 'us'), help='metres, or feet and inches in drawings and texts')
             s.add_argument('--get-weather', action='store_true', help='fetch a typical year from the PVGIS service of the European Commission. Sends the rounded position')
@@ -462,6 +512,11 @@ def main(argv=None):
         if name == 'around':
             s.add_argument('--template', action='store_true', help='write an empty file to trace into')
             s.add_argument('--check', action='store_true', help='only show the result. Changes nothing in the house file')
+        if name == 'checklist':
+            s.add_argument('--template', action='store_true', help='write the file for the answers')
+            s.add_argument('--all', action='store_true', help='show the later questions in full as well')
+            s.add_argument('--print', action='store_true', help='make a page to take to the plot and the municipality')
+            s.add_argument('--json', action='store_true', help='print the list as data')
         if name == 'rooms':
             s.add_argument('--all', action='store_true', help='show what works as well')
         if name == 'furnish':
@@ -508,6 +563,9 @@ def main(argv=None):
             return handmade(args)
         if args.command == 'new':
             new(args)
+            return 0
+        if args.command == 'checklist':
+            checklist(args)
             return 0
         folder = getattr(args, 'results', None) or args.house.parent / f'{args.house.stem} results'
         house = load(args.house)
@@ -564,7 +622,7 @@ def main(argv=None):
             out.write_text(page(house, folder, prices=prices, local=local), encoding='utf-8')
             print(out)
         elif args.command == 'book':
-            out = make(house, folder, args.output or args.house.with_name(f'{args.house.stem} study.pdf'), prices, local, read_systems(args.house))
+            out = make(house, folder, args.output or args.house.with_name(f'{args.house.stem} study.pdf'), prices, local, read_systems(args.house), listed(args.house, house))
             print(out if out.suffix == '.pdf' else f'{out}\nNo Chrome, Edge or Chromium found to print with. Open this page and print it to PDF, A3 landscape.')
         elif args.command == 'status':
             delta = changed(house, folder)

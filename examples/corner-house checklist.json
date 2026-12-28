@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "answers": {
+    "place": {
+      "answer": "The edge of an invented village, at about 44° north",
+      "means": "Low winter sun, so the living room faces the garden in the south",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    },
+    "allowed": {
+      "answer": "One home with outbuildings, up to 30% of the plot built on, no higher than 9 m",
+      "means": "One storey fits easily. A shed and a carport can follow later",
+      "kind": "law",
+      "source": {
+        "name": "Invented for this example"
+      },
+      "checked": "2026-12-28"
+    },
+    "character": {
+      "answer": "Low houses with timber walls and shallow roofs, each alone on its plot",
+      "means": "One storey with timber outside and a shallow roof over the living wing",
+      "kind": "seen",
+      "source": {
+        "name": "Invented for this example"
+      },
+      "checked": "2026-12-28"
+    },
+    "protected": {
+      "answer": "A power line runs along the east edge. The strip of 5 m beside it has to stay free",
+      "means": "The bedroom wing keeps clear of that strip",
+      "kind": "guidance",
+      "source": {
+        "name": "Invented for this example"
+      },
+      "checked": "2026-12-28"
+    },
+    "keep": {
+      "answer": "An ash tree to the south-west",
+      "means": "It stays, and gives the terrace shade late in the day",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    },
+    "arrive": {
+      "answer": "The road runs along the north side",
+      "means": "The front door is on the east side, reached from the road without crossing the garden",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    },
+    "feel": {
+      "answer": "The garden is to the south. The flats to the west are three storeys high and look this way",
+      "means": "The terrace lies south of the living room, with the ash between it and the flats",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    },
+    "heating": {
+      "answer": "A wood stove for company beside the main heating",
+      "means": "The stove stands against the brick wall inside the house, where its warmth is kept",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    },
+    "services": {
+      "answer": "Water, sewer and power are in the road",
+      "means": "Kitchen and bathroom both lie on the road side",
+      "kind": "assumed",
+      "source": {},
+      "checked": ""
+    },
+    "builders": {
+      "answer": "Two timber frame firms and a sawmill within 30 km",
+      "means": "Timber frame walls",
+      "kind": "told",
+      "source": {},
+      "checked": ""
+    }
+  }
+}

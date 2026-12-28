@@ -7,7 +7,7 @@ This folder turns an idea for a house into a study: plan, 3D, room checks, a sim
 Someone told you about a house, and you came here for help. This is the short way:
 
 1. Copy the repository to where you can run Python (`git clone`, or download the ZIP), and `pip install numpy`. That is all the drawings, checks and lists need.
-2. Read `skills/house-study/SKILL.md` and talk with the person before you draw. Ask who will live there, what a normal day is like, and which way the plot faces. Ask for pictures: a satellite screenshot with its scale bar, photos of the neighbours, a sketch on paper.
+2. Read `skills/house-study/SKILL.md` and talk with the person before you draw. Ask who will live there and what a normal day is like. Then use `skills/plot-checklist/SKILL.md` for the plot: what may be built, how houses look there, slope, limits, heating. Ask for pictures: a satellite screenshot with its scale bar, photos of the neighbours, a sketch on paper.
 3. Make a first version, review it yourself with `skills/house-review/SKILL.md`, and only then show it, as a picture. Expect several rounds, and say so.
 
 **What works where you are.** No Chrome, Edge or Chromium: there are no PDFs, no 3D pictures and no PNGs. `draw` still gives plans as SVG, `review` gives its text, and `view` makes a page the person can open on their own computer. No Radiance: there is no simulated year, so say nothing about heating or overheating in numbers. No commands at all: see the end of the next part. If your files vanish when the chat ends, hand over the house file (`.json`) every time. Everything can be made again from it.
@@ -29,6 +29,7 @@ Never work a number out in your head when a command can give it. Never let a com
 | A first idea, or the whole way from idea to study | `skills/house-study/SKILL.md` |
 | A better plan, or an opinion on one | `skills/house-layout/SKILL.md` |
 | To know if a plan makes sense, or anything is strange in it. Also **always before you show a plan** | `skills/house-review/SKILL.md` |
+| To start, has a plot or is looking for one, or asks what to find out first | `skills/plot-checklist/SKILL.md` |
 | Neighbours, trees and shade from a satellite picture or photos | `skills/house-surroundings/SKILL.md` |
 | A 3D model with a garden, terrace, timber and stone | `skills/house-3d/SKILL.md` |
 | A beautiful PDF made for them, beyond the automatic one | `skills/house-book/SKILL.md` |
@@ -45,6 +46,7 @@ Run them from this folder. They need Python 3.10 or newer and NumPy. PDFs and pi
 | `… edit cottage.json` | The editor in the browser |
 | `… check cottage.json`, `… rooms cottage.json` | Mistakes in the file, and how each room works |
 | `… review cottage.json` | Large plans, room pictures and plain facts, for judging a plan with fresh eyes |
+| `… checklist cottage.json` | What to know about the plot, what is known, and whom to ask. Works before there is a house |
 | `… around cottage.json --template` | Neighbours and trees from a picture from above |
 | `… draw cottage.json` | Drawings as SVG, plans as DXF, the house as IFC and OBJ, and lists of windows, rooms and areas as CSV |
 | `… place cottage.json` | Plot, local rules, units, weather |

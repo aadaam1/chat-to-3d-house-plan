@@ -25,7 +25,7 @@ Look in this order, in the local language as well as English:
 
 1. The national or state building code, on a government site or an official gazette.
 2. The guidance that belongs to it.
-3. The town's zoning plan or local building rules: distance to the boundary, share of the plot that may be built on, height, roof shape.
+3. The town's zoning plan or local building rules: distance to the boundary, share of the plot that may be built on, height, roof shape. `skills/plot-checklist/references/where-to-look.md` has the local names of these in several countries.
 
 - Open the text and read the figure in its section. A search summary, a forum or a builder's page only tells you where to look.
 - Check that it is in force, and from which date. Look for a newer version.
@@ -54,6 +54,8 @@ Add each rule to `rules` in `cottage local.json`. `HOUSE-FILE.md` lists the name
 ```
 
 - Convert to metres. 7 ft is 2.134.
+- U-values from the energy rules are `u_wall`, `u_roof`, `u_floor`, `u_window` and `u_door`, in W/m²K. Take the figure for new homes, and note whether it is a limit for each part or belongs to a model house used for comparison.
+- What has no size to compare, such as the use of the land, the look of houses or energy for a whole year, goes into the checklist of the plot. See `plot-checklist`.
 - `kind` is `law` for a binding text, `guidance` for official advice and `rule of thumb` for the rest.
 - `checked` is the day you read it. If you only saw a summary, say so in `notes`.
 - Set `value` to `null` for a rule you know exists but could not read.

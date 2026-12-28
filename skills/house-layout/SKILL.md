@@ -13,10 +13,12 @@ Ask how a normal day goes, before asking for rooms: who gets up first, where wet
 
 ## Let the plot place the house
 
-Draw nothing before you know where the sun, the view, the road, the slope and the neighbours are. If the person does not know, pick likely answers and say so.
+Draw nothing before you know where the sun, the view, the road, the slope and the neighbours are. `houseplan checklist cottage.json` shows what is known about the plot and what each answer means for the house. If the person does not know, pick likely answers and say so.
 
 - In the northern half of the world, living rooms face south, with bedrooms and work to the east or north. Turn this round in the south.
 - Put the terrace where the sun is when people sit outside. Often that is evening, so look west too.
+- Fit in on purpose. Where houses stand alone, sit around a yard or line the street, start from that shape and roof, and leave it only for a reason you can name.
+- On a slope, lay the long side along the contours, and settle early which door and which terrace meet the ground.
 - Arrive on the road side. Keep the private side out of sight from the gate.
 - Bathrooms, storage, stairs and the plant room go on the cold or noisy side.
 

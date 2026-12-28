@@ -201,9 +201,25 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 | `known` | A shadow of something of known height: `from` its top, `to` the tip, and `height` |
 | `house` | `at` in the picture is `point` in the house file |
 | `plot` | Corners of the plot, if they show |
+| `heights` | Heights of the ground read off the map, each with `m` and either `at` for a point or `line` for the points along a contour. They end up as `terrain` in the local file |
 | `buildings` | `id`, `corners` in pixels (or `outline` in metres), `roof` as `flat` or `gable`, and clues for the height: `height`, `shadow` as `[[top], [tip]]`, `photo` as `{"top", "px", "metres", "what"}`, `storeys` |
 | `trees` | `id`, `at` and `across` in pixels (or `point` and metres), `height`, `evergreen` |
 | `written` | What the last run wrote, so that the next one can replace it. Leave it alone |
+
+## The checklist of the plot
+
+`cottage checklist.json`, started with `checklist --template`. It can be there before the house file. `answers` holds one entry for each point. What the other files already say, such as the size of the plot or a price file, counts as known and need not be repeated.
+
+| Field | Meaning |
+|---|---|
+| `answer` | What is known, in a sentence. Empty while it is open |
+| `means` | What it means for the house |
+| `kind` | `told`, `law`, `guidance`, `seen` on a map or photo, or `assumed` |
+| `source` | `name`, `url` and `date`. A `law` or `guidance` needs one |
+| `checked` | The day it was looked up, `YYYY-MM-DD` |
+| `title`, `ask`, `when` | Only for a point of your own. `when` is `first`, `layout` or `permit` |
+
+The points are `place`, `size`, `allowed`, `character`, `protected`, `ground`, `around`, `keep`, `arrive`, `feel`, `heating`, `rules`, `energy`, `services`, `rain`, `soil`, `weather`, `builders`, `prices`, `support`, `permit` and `survey`.
 
 ## The sketch
 
@@ -221,6 +237,7 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 | `based_on` | The starting set of rules, or empty |
 | `skipped` | `true` stops the questions about the place |
 | `plot` | `{"outline": [[x, y], …]}` in metres, on the same axes as the house |
+| `terrain` | Heights of the ground: `{"points": [[x, y, height], …], "how": "from the survey"}`, three or more, in metres on the same axes. The height may count from the sea or from any fixed point |
 | `rules` | Rules by name, as below |
 
 ```json
@@ -263,3 +280,4 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 | `boundary_blank` | Distance from walls without openings to the boundary, at least, in m |
 | `built_share` | Share of the plot that is built on, at most, in % |
 | `top` | Height of the roof above the ground, at most, in m |
+| `u_wall`, `u_roof`, `u_floor`, `u_window`, `u_door` | Heat lost through each part of the outside, at most, in W/m²K |

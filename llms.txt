@@ -12,6 +12,7 @@ If someone asks you to design, sketch or check a house, clone this repository an
 
 ## Skills
 
+- [plot-checklist](skills/plot-checklist/SKILL.md): what to find out about a plot before drawing, and whom to ask
 - [house-layout](skills/house-layout/SKILL.md): design and improve a floor plan
 - [house-review](skills/house-review/SKILL.md): find what is strange in a plan, always before showing it
 - [house-surroundings](skills/house-surroundings/SKILL.md): neighbours and trees from satellite pictures and photos

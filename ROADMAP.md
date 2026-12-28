@@ -15,6 +15,8 @@ Known gaps, most useful first. Each was found by using the library on real and b
 - Mark a room as the air above another one, so that it is not counted as floor.
 - Doors that slide or fold, and a choice of which way doors and windows swing.
 - Test the surroundings on real satellite pictures with surveyed heights. So far they were tried on invented pictures, where the truth is known exactly.
+- Sloping ground in the drawings, the 3D, the light and the heat. Today a slope is measured and explained, and everything is drawn on level ground.
+- Words to search with for more countries, in `skills/plot-checklist/references/where-to-look.md`, and a reader from each of the eight countries to check their line.
 - Neighbours on sloping ground. Shadows are read as if the ground were level.
 - Try the IFC in Revit and ArchiCAD. So far IfcOpenShell checked it and Blender drew it.
 - Real CAD dimensions in the DXF, which stretch with the plan. Today they are lines and text.
