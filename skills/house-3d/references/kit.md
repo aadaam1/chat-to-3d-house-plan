@@ -39,7 +39,7 @@ All sizes are in metres. Points are `[x, y, z]`, or `[x, y]` where the height is
 | `k.grass(outline, count, high, colours, {flowers, share, z})` | Tufts inside an outline, never inside the house |
 | `k.shrub(x, y, radius, colour, {high, z})` | A bush |
 | `k.tree(x, y, high, radius, colour, {stem, bark, z})` | A tree with a trunk and branches |
-| `k.view(name, eye, target, angle, {hour, month, roof})` | A camera with its own time of day. `roof: false` looks in from above |
+| `k.view(name, eye, target, angle, {hour, month, roof})` | A camera with its own time of day, and a button for it on the 3D page. `roof: false` looks in from above |
 | `k.layer(name, {roof})` | Starts a group. With `roof: true` it disappears together with the roof |
 | `k.hide(id)` | Leaves out a piece of furniture, a roof or a window frame of the plain model, or all `'trees'`, so you can draw a better one in the same place |
 | `k.random(a, b)`, `k.pick(list)` | Chance that comes out the same each time |

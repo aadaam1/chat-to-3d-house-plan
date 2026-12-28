@@ -43,7 +43,7 @@ ITEMS = {
     'permit': ('permit', 'office', 'Permit', 'Which permit does this house need, who has to draw and sign it, and how long does it take?', 'It decides whom you need next and when you could start.'),
     'survey': ('permit', 'expert', 'Survey', 'Is there a measured plan with the boundary, heights and pipes?', 'Every figure here from a map or a photo has to be replaced by a measured one.'),
 }
-ANSWER = dict(answer='', means='', kind='told', source={}, checked='', title='', ask='', when='first')
+ANSWER = dict(answer='', means='', kind='told', source={}, checked='', title='', ask='', when='first', who='')
 
 
 def bad(text):
@@ -75,6 +75,8 @@ def check_list(data):
             bad(f'{key}: kind is {", ".join(KINDS)}')
         if a['when'] not in WHEN:
             bad(f'{key}: when is {", ".join(WHEN)}')
+        if a['who'] and a['who'] not in WHO:
+            bad(f'{key}: who is {", ".join(WHO)}')
         if any(not isinstance(v, str) for v in a['source'].values()) or a['source'].get('url') and not re.match(r'https?://', a['source']['url']):
             bad(f'{key}: a source is text, and its link starts with https://')
         if a['checked']:
@@ -118,8 +120,8 @@ def known(house=None, local=None, systems=None, prices=None):
     if house and house.neighbours:
         n, t = len(house.neighbours), len(house.trees)
         out['around'] = ' and '.join(f'{v} {word}{"" if v == 1 else "s"}' for v, word in ((n, 'building'), (t, 'tree')) if v) + ' drawn around the house'
-        if house.site['weather']:
-            out['weather'] = 'There is a weather file for a simulated year'
+    if house and house.site['weather']:
+        out['weather'] = 'There is a weather file for a simulated year'
     # An untouched file says heat pump because it has to say something.
     if systems and (systems['heating'] != WARMTH or systems['solar']['kW']):
         out['heating'] = systems['heating']['kind'].capitalize() + (f', with {systems["solar"]["kW"]:g} kW of panels' if systems['solar']['kW'] else '')
@@ -142,7 +144,7 @@ def rows(answers, found):
         # Both are kept when both are there: the file holds the figure, the person the reason.
         said = ' '.join(ended(v) for v in (a['answer'], found.get(key, '')) if v.strip())
         state = 'open' if not said else 'assumed' if a['answer'].strip() and a['kind'] == 'assumed' else 'known'
-        out.append(dict(key=key, when=when, who=who, title=title, ask=ask, why=why, state=state, answer=said, means=ended(a['means']), kind=KINDS[a['kind']] if a['answer'].strip() else 'from the files of the house',
+        out.append(dict(key=key, when=when, who=a['who'] or who, title=title, ask=ask, why=why, state=state, answer=said, means=ended(a['means']), kind=KINDS[a['kind']] if a['answer'].strip() else 'from the files of the house',
                         source=a['source'], checked=a['checked']))
     return sorted(out, key=lambda r: list(WHEN).index(r['when']))
 

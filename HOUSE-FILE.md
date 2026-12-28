@@ -217,6 +217,7 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 | `kind` | `told`, `law`, `guidance`, `seen` on a map or photo, or `assumed` |
 | `source` | `name`, `url` and `date`. A `law` or `guidance` needs one |
 | `checked` | The day it was looked up, `YYYY-MM-DD` |
+| `who` | Who can answer it: `you` for the person building, `look` to look it up, `office` for the municipality, or `expert`. Without it a point of your own goes to `you`, and the others to whom the list says |
 | `title`, `ask`, `when` | Only for a point of your own. `when` is `first`, `layout` or `permit` |
 
 The points are `place`, `size`, `allowed`, `character`, `protected`, `ground`, `around`, `keep`, `arrive`, `feel`, `heating`, `rules`, `energy`, `services`, `rain`, `soil`, `weather`, `builders`, `prices`, `support`, `permit` and `survey`.

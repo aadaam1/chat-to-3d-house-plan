@@ -8,7 +8,7 @@ import re
 
 import numpy as np
 
-from .house import HouseError, inside
+from .house import HouseError, edge_distance, inside, polygon_area
 from .scene import rotation
 
 WAYS = ('north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west')
@@ -86,6 +86,29 @@ def hull(points):
     return np.array(half(p) + half(p[::-1]))
 
 
+def buildings(house):
+    """The rooms near the ground, one list for each building, the house itself first. Rooms with no more than a wall between them stand together."""
+    lowest = min(r['floor'] for r in house.rooms)
+    left, out = [r for r in house.rooms if r['floor'] < lowest + 1.5], []
+    wall = max((w.thickness for w in house.walls), default=0) + .3
+
+    def close(r, s):
+        for a, b in ((r['outline'], s['outline']), (s['outline'], r['outline'])):
+            x, y = np.array(a, float).T
+            if inside(b, x, y).any() or edge_distance(b, x, y).min() < wall:
+                return True
+        return False
+    while left:
+        group = [left.pop(0)]
+        for r in group:
+            near = [s for s in left if close(r, s)]
+            group += near
+            left = [s for s in left if s not in near]
+        out.append(group)
+    size = lambda g, warm: sum(abs(polygon_area(r['outline'])) for r in g if r['heated'] or not warm)
+    return sorted(out, key=lambda g: (size(g, True), size(g, False)), reverse=True)
+
+
 def slope(house, terrain, outline=None):
     """The slope through the heights, which way it falls, and what it does under the house and across the plot."""
     p = np.array(terrain['points'], float)
@@ -93,8 +116,9 @@ def slope(house, terrain, outline=None):
     (a, b), *_ = np.linalg.lstsq(p[:, :2] - middle[:2], p[:, 2] - middle[2], rcond=None)
     off = p[:, 2] - middle[2] - (p[:, :2] - middle[:2]) @ (a, b)
     east, north = rotation(house.site['bearing'])[:2, :2] @ (-a, -b)
-    lowest = min(r['floor'] for r in house.rooms)
-    feet = np.array([q for r in house.rooms if r['floor'] < lowest + 1.5 for q in r['outline']], float)
+    # A shed across the yard stands on ground of its own, so it does not make the house longer.
+    groups = buildings(house)
+    feet, *others = [np.array([q for r in g for q in r['outline']], float) for g in groups]
     span = lambda q: float(np.ptp(np.array(q, float) @ (a, b)))
     steep, under = math.hypot(a, b), span(feet)
     faces = math.degrees(math.atan2(east, north)) % 360
@@ -102,7 +126,8 @@ def slope(house, terrain, outline=None):
     turned = abs((faces - sunny + 180) % 360 - 180)
     return dict(percent=100 * steep, towards=faces, way=compass(faces), house=under, plot=span(outline) if outline else None, rough=float(np.abs(off).max()), count=len(p),
                 # Heights read beside the house say little about the ground beneath it.
-                beside=not inside(hull(p[:, :2]), *feet.mean(0)), advice=next(t for most, t in STEPS if under < most),
+                beside=not inside(hull(p[:, :2]), *feet.mean(0)),
+                apart=[dict(rooms=[r['id'] for r in g], fall=span(f), higher=float((f.mean(0) - feet.mean(0)) @ (a, b))) for g, f in zip(groups[1:], others)], advice=next(t for most, t in STEPS if under < most),
                 sun='' if steep < .05 or 60 < turned < 120 else 'It falls towards the midday sun, which shortens shadows and helps the rows of windows and panels behind.' if turned <= 60 else 'It falls away from the midday sun, so shadows are longer than on level ground.')
 
 
@@ -114,6 +139,10 @@ def told(house, terrain, outline=None):
     else:
         out = [f'The ground falls {s["percent"]:.0f}% towards the {s["way"]}: {s["house"]:.1f} m under the house' + (f' and {s["plot"]:.1f} m across the plot' if s['plot'] is not None else '') + '.']
     out.append(s['advice'])
+    for o in s['apart'] if s['percent'] >= 1 else ():
+        names = o['rooms'] if len(o['rooms']) < 4 else [*o['rooms'][:2], f'{len(o["rooms"]) - 2} more rooms']
+        step = f', on ground about {abs(o["higher"]):.1f} m {"higher" if o["higher"] > 0 else "lower"} than the house' if abs(o['higher']) >= .15 else ''
+        out.append(f'{", ".join(names[:-1])}{" and " if names[1:] else ""}{names[-1]} {"stand" if names[1:] else "stands"} apart, with {o["fall"]:.1f} m of fall underneath{step}.')
     if s['sun']:
         out.append(s['sun'])
     if s['rough'] > .3:

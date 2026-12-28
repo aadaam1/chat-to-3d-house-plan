@@ -263,6 +263,18 @@ class Printed(unittest.TestCase):
                 seen.append((Path(temp) / 'corner-house pictures' / 'Above.jpg').read_bytes())
             self.assertNotEqual(*seen)
 
+    def test_views_of_a_sketch_get_a_button_and_their_own_time_of_day(self):
+        house = copy.copy(starter('bar')[1])
+        house.sketch = "function sketch(k) { k.view('By the <pond>', [-12, -12, 2], [6, 5, 1], 50, {hour: 19.5, month: 9}) }"
+        press = """<script>{const at = n => [...document.querySelectorAll('#places button')].find(b => b.textContent === n), sun = () => $('#month').value + ' ' + $('#hour').value, seen = [sun()]
+at('By the <pond>').click(); seen.push(sun()); at(START.model.views[0].name).click(); seen.push(sun()); document.body.dataset.seen = seen.join()}</script>"""
+        with tempfile.TemporaryDirectory() as temp:
+            f = Path(temp) / 'view.html'
+            f.write_text(page.page(house).replace('</html>', press + '</html>'), encoding='utf-8')
+            drawn = pages.chrome(f, '--dump-dom', temp=temp).stdout
+        self.assertIn('>By the &lt;pond&gt;</button>', drawn)
+        self.assertIn('data-seen="5 30,8 39,5 30"', drawn)
+
     def test_a_sketch_is_drawn_and_a_broken_one_says_why(self):
         with tempfile.TemporaryDirectory() as temp:
             for n in ('corner-house.json', 'corner-house sketch.js', 'invented-weather.epw'):

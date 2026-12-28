@@ -150,6 +150,7 @@ function panel() {
 }
 
 /* Drawing the page */
+const places = () => { $('#places').innerHTML = now.model.views.map((v, i) => `<button data-view="${i}">${esc(v.name)}</button>`).join('') }
 function render() {
   const m = now.model
   $('h1').textContent = m.name
@@ -163,7 +164,7 @@ function render() {
   side.innerHTML = panel()
   side.scrollTop = top
   if (focus && side.contains) { const f = side.querySelector(`[data-key="${focus}"]`); if (f) f.focus() }
-  $('#places').innerHTML = m.views.map((v, i) => `<button data-view="${i}">${esc(v.name)}</button>`).join('')
+  places()
   if (LIVE) {
     $('#undo').disabled = !past.length; $('#redo').disabled = !ahead.length
     const dirty = JSON.stringify(now.data) !== saved
@@ -180,15 +181,29 @@ function light() {
   view.state.cut = c > top - .15 ? null : c
   $('#cut').previousElementSibling.textContent = view.state.cut == null ? 'whole' : c.toFixed(1) + ' m'
 }
+/* The sliders moved. Trees lose their leaves with the month, so that needs them drawn again. */
+function sunlight() { const old = view && view.state.month; light(); if (view) old !== view.state.month && now.model.trees.length ? view.set(now.model) : view.apply() }
+/* Goes to a camera. One with its own time of day borrows the sliders, and the next one without gets them back. */
+let kept = null
+function go(v) {
+  const m = $('#month'), h = $('#hour'), own = v.month != null || v.hour != null
+  if (own) kept ||= [m.value, h.value]
+  if (kept) { [m.value, h.value] = kept; if (!own) kept = null }
+  if (v.month != null) m.value = v.month - 1
+  if (v.hour != null) h.value = Math.round(v.hour * 2)
+  $('#cut').value = $('#cut').max
+  sunlight()
+  if (view) view.show(v)
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('button')
   if (!b) return
   const d = b.dataset
   if (d.show) { $('#stage').dataset.show = d.show; document.querySelectorAll('[data-show]').forEach(x => x.tagName === 'BUTTON' && x.setAttribute('aria-pressed', x === b)); if (view) view.fit() }
   if (d.storey) { storey = +d.storey; render() }
-  if (d.view) { const v = now.model.views[+d.view]; $('#cut').value = $('#cut').max; light(); if (view) view.show(v) }
+  if (d.view) go(now.model.views[+d.view])
   if ('close' in d) pick(null)
-  if (d.room) { const r = now.model.study.rooms.find(r => r.id === d.room); storey = Math.min(r.level, now.plans.length - 1); pick({kind: 'room', id: d.room}); const v = now.model.views.find(v => v.name === d.room); if (v && view) { $('#cut').value = $('#cut').max; light(); view.show(v) } }
+  if (d.room) { const r = now.model.study.rooms.find(r => r.id === d.room); storey = Math.min(r.level, now.plans.length - 1); pick({kind: 'room', id: d.room}); const v = now.model.views.find(v => v.name === d.room); if (v) go(v) }
   if ('furnish' in d) act('furnish', d.furnish ? {room: picked.id, fresh: d.furnish === 'again'} : {})
   if ('remove' in d) { const p = picked; picked = null; act('remove', {kind: p.kind, name: p.id}).then(ok => { if (!ok) { picked = p; render() } }) }
   if (d.open) act('add_opening', {wall: picked.id, kind: d.open}).then(ok => ok && pick({kind: 'opening', id: now.model.openings[now.model.openings.findIndex(o => !past.at(-1).walls.some(w => (w.openings || []).some(q => q.id === o.id)))].id}))
@@ -214,7 +229,7 @@ document.addEventListener('change', e => {
   if (picked) act('change', {kind: picked.kind, name: picked.id, key, value})
   else act('change_house', {key, value})
 })
-document.addEventListener('input', e => { if (e.target.closest('#sun') && e.target.type === 'range') { const old = view && view.state.month; light(); if (view) old !== view.state.month && now.model.trees.length ? view.set(now.model) : view.apply() } })
+document.addEventListener('input', e => { if (e.target.closest('#sun') && e.target.type === 'range') { if (e.target.id !== 'cut') kept = null; sunlight() } })
 async function save() { try { await ask('/save', {data: now.data}); saved = JSON.stringify(now.data); say('Saved') } catch (e) { say(e.message, true) } render() }
 async function place(change) { try { await ask('/place', change); take(await ask('/do', {data: now.data})) } catch (e) { say(e.message, true) } render() }
 async function year() {
@@ -303,4 +318,5 @@ if (!START.model.results) $('#colours').querySelector('[value=summer]').remove()
 if (innerWidth < 720) { $('#stage').dataset.show = LIVE ? 'plan' : 'three'; document.querySelectorAll('header [data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === $('#stage').dataset.show)) }
 render()
 light()
-if (view) { view.set(now.model); const p = $('#view').dataset.problem; if (p) say(p, true) }
+// A sketch adds its own cameras while the view is built, so the buttons are made once more.
+if (view) { view.set(now.model); places(); const p = $('#view').dataset.problem; if (p) say(p, true) }

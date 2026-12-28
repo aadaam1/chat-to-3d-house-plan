@@ -52,6 +52,29 @@ class Ground(unittest.TestCase):
         self.assertAlmostEqual(ground.slope(house, t)['house'], np.ptp(p @ down) / 10, places=6)
         self.assertAlmostEqual(ground.slope(house, t, [[0, 0], [30, 0], [30, 5], [0, 5]])['plot'], 3)
 
+    def test_a_shed_across_the_yard_is_not_part_of_the_house(self):
+        alone = starter('bar')[1]
+        slope = dict(points=[[0, 0, 5.], [10, 0, 5.], [0, 10, 4.]])     # falls 1 in 10 towards +y
+        right, top = np.vstack([r['outline'] for r in alone.rooms]).max(0)
+        room = lambda name, x, y, w, d, **k: dict(id=name, outline=[[x, y], [x + w, y], [x + w, y + d], [x, y + d]], height=2.4, **k)
+        def built(*more):
+            data = copy.deepcopy(alone.data)
+            data['rooms'] += more
+            return House(data)
+        far = built(room('Shed', 0, top + 12, 4, 3, heated=False), room('Store', 4.2, top + 12, 2, 3, heated=False))
+        s = ground.slope(far, slope)
+        self.assertAlmostEqual(s['house'], ground.slope(alone, slope)['house'], places=6)
+        self.assertEqual([(o['rooms'], round(o['fall'], 3)) for o in s['apart']], [(['Shed', 'Store'], .3)])
+        self.assertLess(s['apart'][0]['higher'], -1.2)
+        said = ' '.join(ground.told(far, slope))
+        self.assertIn('Shed and Store stand apart', said)
+        self.assertIn('lower', said)
+        # A garage that shares a wall with the house stands on the same ground as the house.
+        near = ground.slope(built(room('Garage', 0, top + .3, 4, 3, heated=False)), slope)
+        self.assertAlmostEqual(near['house'], ground.slope(alone, slope)['house'] + .33, places=6)
+        self.assertEqual(near['apart'], [])
+        self.assertEqual(ground.slope(alone, slope)['apart'], [])
+
     def test_words_give_the_same_slope(self):
         house = starter('bar')[1]
         for text, percent, towards in (('2 over 30 towards south-west', 100 / 15, 225), ('1.5 m over 20 m to the North', 7.5, 0), ('0 over 20 towards east', 0, None), ('1 in 10 towards 100', 10, 100), ('1 over 10 towards SE', 10, 135)):
@@ -144,6 +167,26 @@ class Checklist(unittest.TestCase):
         self.assertNotIn('rules', checklist.known(house, local.apply_set(local.blank(), 'europe')))
         here['rules']['u_wall'] = dict(value=.2)
         self.assertIn('wall', checklist.known(house, here)['energy'])
+
+    def test_a_weather_file_counts_without_any_neighbours(self):
+        house = copy.copy(starter('bar')[1])
+        self.assertFalse(house.neighbours)
+        self.assertNotIn('weather', checklist.known(house))
+        house.site = house.site | dict(weather='some.epw')
+        self.assertIn('weather file', checklist.known(house)['weather'])
+        self.assertNotIn('around', checklist.known(house))
+
+    def test_a_point_says_who_can_answer_it(self):
+        own = dict(title='The mill race', ask='Who keeps it clear?')
+        a = checklist.check_list(dict(format=1, answers=dict(race=own | dict(who='office'), barn=own | dict(title='The barn', ask='Does it stay?'), ground=dict(who='expert'), size=dict())))
+        listed = {r['key']: r for r in checklist.rows(a, {})}
+        self.assertEqual({k: listed[k]['who'] for k in ('race', 'barn', 'ground', 'size')}, dict(race='office', barn='you', ground='expert', size='you'))
+        said = checklist.show('Mill', [listed['race'], listed['barn']])
+        self.assertLess(said.index('Ask the person'), said.index('The barn'))
+        self.assertLess(said.index('Ask the municipality'), said.index('The mill race'))
+        self.assertIn('<div class="who">Municipality</div>', checklist.sheet('Mill', [listed['race']]))
+        with self.assertRaises(HouseError):
+            checklist.check_list(dict(format=1, answers=dict(race=own | dict(who='the miller'))))
 
     def test_states_and_points_of_your_own(self):
         a = checklist.check_list(dict(format=1, answers=dict(allowed=dict(answer='One house', kind='law', source=dict(name='Plan')), rain=dict(answer='A tank', kind='assumed'), soil=dict(),
