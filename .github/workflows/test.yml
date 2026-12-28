@@ -17,4 +17,4 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install numpy pyradiance
       - run: python tools/check_private.py
-      - run: python -m unittest discover tests
+      - run: python tools/test_all.py

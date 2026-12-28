@@ -363,16 +363,16 @@ class Traced(unittest.TestCase):
     def test_run_status_and_change(self):
         path = self.folder / 'cabin.json'
         d = cabin(screens=[dict(name='awning', openings=['Window'], months=[6, 7, 8], cut=.5)])
-        path.write_text(json.dumps(d))
+        path.write_text(json.dumps(d), encoding='utf-8')
         out = self.folder / 'out'
         self.assertEqual(cli.main(['status', str(path), '-r', str(out)]), 1)
         self.assertEqual(cli.main(['run', str(path), '-r', str(out), '--quick']), 0)
-        page = (out / 'index.html').read_text()
+        page = (out / 'index.html').read_text(encoding='utf-8')
         self.assertIn('Hot summer', page)
         self.assertIn('Design, awning', page)
         self.assertEqual(cli.main(['status', str(path), '-r', str(out)]), 0)
         d['heat'] = dict(air_changes=.5)
-        path.write_text(json.dumps(d))
+        path.write_text(json.dumps(d), encoding='utf-8')
         self.assertEqual(cli.changed(load(path), out), ['house'])
         (out / 'cases.csv').write_text('damaged')
         self.assertIn('cases.csv', cli.changed(load(path), out))

@@ -396,7 +396,7 @@ def sheets(house, folder, prices=None, local=None, systems=None):
     local = local or blank()
     m, found = model(house), results(house, folder)
     fresh = found and not found['stale']
-    summary = json.loads((folder / 'summary.json').read_text()) if fresh else None
+    summary = json.loads((folder / 'summary.json').read_text(encoding='utf-8')) if fresh else None
     rooms = study(house)
     walked = rooms['walk']
     rows = compare(house, local) if local['rules'] else []
@@ -614,7 +614,7 @@ def make(house, folder, out, prices=None, local=None, systems=None):
         call = [tool, '--headless=new', f'--user-data-dir={temp}/profile', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
                 '--enable-unsafe-swiftshader', '--no-pdf-header-footer', f'--print-to-pdf={made}', src.as_uri()]
         try:
-            done = subprocess.run(call, capture_output=True, text=True, timeout=240)
+            done = subprocess.run(call, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
         except subprocess.TimeoutExpired:
             raise HouseError('The browser took too long to print the study') from None
         if not made.exists() or made.stat().st_size < 1000:

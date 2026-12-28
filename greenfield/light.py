@@ -72,7 +72,7 @@ class Tracer:
         return done.stdout
 
     def octree(self, name, text):
-        (self.folder / f'{name}.rad').write_text(text)
+        (self.folder / f'{name}.rad').write_text(text, encoding='utf-8')
         (self.folder / f'{name}.oct').write_bytes(self.run(f'oconv {name}.rad'))
 
     @property
@@ -162,7 +162,7 @@ def hourly_sky(tracer, house, w):
     text = (f'place site\nlatitude {s["latitude"]}\nlongitude {-s["longitude"]}\ntime_zone {-15 * w.offset}\n'
             f'site_elevation {s["elevation"]}\nweather_data_file_units 1\n')
     text += ''.join('%d %d %.1f %g %g\n' % row for row in zip(w.dates[:, 0], w.dates[:, 1], w.hour, w.direct_n, w.diffuse_h))
-    (tracer.folder / 'sky.wea').write_text(text)
+    (tracer.folder / 'sky.wea').write_text(text, encoding='utf-8')
     sky = np.frombuffer(tracer.run('gendaymtx -m 1 -s -h -of sky.wea'), np.float32).reshape(146, 8760, 3) @ PHOTOPIC
     sky[0] = 0
     return sky

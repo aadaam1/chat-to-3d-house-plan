@@ -297,10 +297,10 @@ The built-in materials and ready-made walls are typical values, not a maker's. R
 ## Tests
 
 ```sh
-python3 -m unittest discover tests
+python3 tools/test_all.py
 ```
 
-The tests cover areas and heat flow against hand calculation, the IFC and DXF files, the sun against almanac times, random edits, furniture that never overlaps, paths that never cross it, neighbours traced from a picture whose true heights are known, the editor's protection against other web pages, local rules, and that shared copies hold no coordinates. They take a few minutes.
+The tests cover areas and heat flow against hand calculation, the IFC and DXF files, the sun against almanac times, random edits, furniture that never overlaps, paths that never cross it, neighbours traced from a picture whose true heights are known, the editor's protection against other web pages, local rules, and that shared copies hold no coordinates. They run several at a time and take about two minutes.
 
 ## Take part
 

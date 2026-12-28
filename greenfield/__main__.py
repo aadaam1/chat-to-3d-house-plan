@@ -57,7 +57,7 @@ def fingerprint(house):
 def changed(house, folder):
     """What differs between the results in a folder and the house now. Empty when they match."""
     try:
-        record = json.loads((folder / 'manifest.json').read_text())
+        record = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
         out = [k for k, v in fingerprint(house).items() if record['inputs'].get(k) != v]
         return out + [f for f in FILES if not (folder / f).is_file() or digest((folder / f).read_bytes()) != record['outputs'].get(f)]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -152,7 +152,7 @@ def run(house, folder, fresh=False, quick=False, say=lambda text: print(text, fl
             raise HouseError('The weather or code changed during the run. Run it again')
         record = dict(inputs=before, outputs={f: digest((temp / f).read_bytes()) for f in FILES}, version=__version__, quick=quick, radiance=tracer.version,
                       numpy=np.__version__, created=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
-        (temp / 'manifest.json').write_text(json.dumps(record, indent=2) + '\n')
+        (temp / 'manifest.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
         # The manifest goes last, so an interrupted run is never taken for a finished one.
         for f in [*FILES, 'manifest.json']:
             os.replace(temp / f, folder / f)
@@ -160,7 +160,7 @@ def run(house, folder, fresh=False, quick=False, say=lambda text: print(text, fl
 
 
 def compare(old, new):
-    a, b = (json.loads((Path(p) / 'summary.json').read_text()) for p in (old, new))
+    a, b = (json.loads((Path(p) / 'summary.json').read_text(encoding='utf-8')) for p in (old, new))
     if a['weather'] != b['weather'] or a['hours'] != b['hours']:
         print('Note: weather or hours differ, so part of any change comes from that')
     for key in ('floor_m2', 'solar_kWh', 'heating_kWh'):
@@ -415,6 +415,10 @@ def draw(house, folder, scale=100):
 
 
 def main(argv=None):
+    # Names and signs such as m² have to survive a terminal with an old alphabet.
+    for out in (sys.stdout, sys.stderr):
+        if hasattr(out, 'reconfigure'):
+            out.reconfigure(encoding='utf-8', errors='replace')
     p = argparse.ArgumentParser(prog='greenfield', description='Early studies of a house described in one file: layout, drawings, 3D, light, sun and heat.')
     p.add_argument('--version', action='version', version=__version__)
     sub = p.add_subparsers(dest='command', required=True)

@@ -456,7 +456,7 @@ class Server(unittest.TestCase):
         self.assertIn('rooms', got['model']['study'])
         self.assertEqual(self.path.read_bytes(), before)
         self.assertEqual(self.ask('/save', dict(data=got['data']), **key)[0], 200)
-        self.assertEqual(json.loads(self.path.read_text()), got['data'])
+        self.assertEqual(json.loads(self.path.read_text(encoding='utf-8')), got['data'])
         self.assertEqual(self.path.with_name('home.before.json').read_bytes(), before)
         status, text = self.ask('/do', dict(data=starter('bar')[0], action='move_wall', args=dict(name='nothing', distance=1)), **key)
         self.assertEqual(status, 422)
@@ -695,7 +695,7 @@ class Commands(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'bad.json'
             for text in ('{', '[]', '{}', '{"format": 9}'):
-                path.write_text(text)
+                path.write_text(text, encoding='utf-8')
                 code, said = quiet('check', path)
                 self.assertEqual(code, 1, text)
                 self.assertTrue(said.startswith('greenfield: '), said)

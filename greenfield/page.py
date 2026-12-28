@@ -33,7 +33,7 @@ def results(house, folder):
     """Headline results from an earlier run, marked when the house has changed since."""
     from .__main__ import changed
     try:
-        s = json.loads((folder / 'summary.json').read_text())
+        s = json.loads((folder / 'summary.json').read_text(encoding='utf-8'))
         rooms = s['room_hours_above_26']
         heated = {r['id'] for r in house.rooms if r['heated']}
         free = 'Cooling off' if 'Cooling off' in s['hours_above_26'] else 'Design'

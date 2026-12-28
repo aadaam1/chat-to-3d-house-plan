@@ -20,10 +20,10 @@ Thank you for looking in here. greenfield gets better mostly by meeting real hou
 git clone https://github.com/aadaam1/greenfield
 cd greenfield
 pip install numpy            # pyradiance as well, for the simulated year
-python3 -m unittest discover tests
+python3 tools/test_all.py
 ```
 
-Tests that need Radiance or a browser are skipped when it is missing. One file at a time is quicker: `python3 -m unittest tests.test_around`.
+Tests that need Radiance or a browser are skipped when it is missing. One part at a time is quicker: `python3 tools/test_all.py around`.
 
 | Where | What |
 |---|---|

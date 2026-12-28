@@ -75,4 +75,4 @@ If you cannot run commands here, say so. You can still talk through the brief, w
 
 ## Working on the library itself
 
-Run the tests with `python3 -m unittest discover tests`. The files named in `PHYSICS` in `greenfield/__main__.py` decide the simulated results, so a change there makes earlier results out of date on purpose. Run `python3 tools/check_private.py` before every push. Examples hold invented houses and an invented climate only.
+Run the tests with `python3 tools/test_all.py`. The files named in `PHYSICS` in `greenfield/__main__.py` decide the simulated results, so a change there makes earlier results out of date on purpose. Run `python3 tools/check_private.py` before every push. Examples hold invented houses and an invented climate only.

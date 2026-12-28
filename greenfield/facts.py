@@ -164,7 +164,7 @@ def gather(house, folder, s, prices=None, fresh=False):
     """All the facts about a house, and the working behind them. Fresh says whether the results folder still matches the house."""
     f, summary = Facts(house.us), None
     if fresh:
-        summary = json.loads((folder / 'summary.json').read_text())
+        summary = json.loads((folder / 'summary.json').read_text(encoding='utf-8'))
     else:
         f.gaps.append('Heating, daylight and summer: run a year first, or run it again if the house changed')
     outline(house, f)
