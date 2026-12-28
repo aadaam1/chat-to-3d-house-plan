@@ -212,4 +212,4 @@ def read_facts(path):
         data = json.loads(path.read_text(encoding='utf-8'))
         return data if data['format'] == 1 and data['facts'] is not None else None
     except (OSError, ValueError, KeyError):
-        raise HouseError(f'{path.name} is not a facts file. Make one with: greenfield facts "HOUSE.json"') from None
+        raise HouseError(f'{path.name} is not a facts file. Make one with: houseplan facts "HOUSE.json"') from None

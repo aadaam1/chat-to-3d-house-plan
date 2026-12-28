@@ -13,7 +13,7 @@ function say(text, bad) {
 }
 async function ask(path, body) {
   let r
-  try { r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Greenfield': START.token}, body: JSON.stringify(body)}) }
+  try { r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Houseplan': START.token}, body: JSON.stringify(body)}) }
   catch { throw new Error('The editor has stopped. Start it again from the terminal, then reload. Your last save is safe') }
   const out = await r.json()
   if (!r.ok || out.error) throw new Error(out.error || 'Something went wrong')

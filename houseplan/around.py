@@ -72,7 +72,7 @@ def read_around(path):
     try:
         data = take(json.loads(file.read_text(encoding='utf-8')), START, 'the file')
     except FileNotFoundError:
-        raise HouseError(f'{file.name} does not exist yet. Start it with: greenfield around "{path}" --template') from None
+        raise HouseError(f'{file.name} does not exist yet. Start it with: houseplan around "{path}" --template') from None
     except json.JSONDecodeError as err:
         raise HouseError(f'{file.name}: not valid JSON at line {err.lineno}, {err.msg}') from None
     if data['format'] != 1:

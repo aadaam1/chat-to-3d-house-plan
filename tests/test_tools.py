@@ -18,12 +18,12 @@ from pathlib import Path
 
 import numpy as np
 
-from greenfield import __main__ as cli
-from greenfield import book, cost, drawing, edit, export, fabric, local, model, page, rooms, units
-from greenfield.furniture import KINDS, blocks
-from greenfield.house import House, HouseError, load, polygon_area
-from greenfield.standards import RULES, SETS, find, money
-from greenfield.walk import Floor, walk
+from houseplan import __main__ as cli
+from houseplan import book, cost, drawing, edit, export, fabric, local, model, page, rooms, units
+from houseplan.furniture import KINDS, blocks
+from houseplan.house import House, HouseError, load, polygon_area
+from houseplan.standards import RULES, SETS, find, money
+from houseplan.walk import Floor, walk
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / 'examples' / 'corner-house.json'
@@ -155,7 +155,7 @@ class Furniture(unittest.TestCase):
 
 
 def house_inside(outline, p):
-    from greenfield.house import inside
+    from houseplan.house import inside
     return inside(outline, *p)
 
 
@@ -443,13 +443,13 @@ class Server(unittest.TestCase):
     def test_only_this_page_can_change_the_file(self):
         data = starter('bar')[0]
         self.assertEqual(self.ask('/save', dict(data=data))[0], 403)
-        self.assertEqual(self.ask('/save', dict(data=data), **{'X-Greenfield': 'guess'})[0], 403)
+        self.assertEqual(self.ask('/save', dict(data=data), **{'X-Houseplan': 'guess'})[0], 403)
         self.assertNotEqual(self.ask('/', Host='evil.example')[0], 200)
         for name in ('/report/../home.json', '/study/home.json', '/study/%2e%2e/home.json', '/etc/passwd'):
             self.assertEqual(self.ask(name)[0], 404)
 
     def test_change_and_save(self):
-        key, before = {'X-Greenfield': self.editor.token}, self.path.read_bytes()
+        key, before = {'X-Houseplan': self.editor.token}, self.path.read_bytes()
         status, text = self.ask('/do', dict(data=starter('bar')[0], action='add_box', args=dict(kind='desk', at=[3, 3])), **key)
         got = json.loads(text)
         self.assertEqual(status, 200)
@@ -608,7 +608,7 @@ class Place(unittest.TestCase):
         server = ThreadingHTTPServer(('127.0.0.1', 0), Fake)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
-            with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.dict('os.environ', GREENFIELD_PVGIS=f'http://127.0.0.1:{server.server_address[1]}/tmy'):
+            with tempfile.TemporaryDirectory() as temp, unittest.mock.patch.dict('os.environ', HOUSEPLAN_PVGIS=f'http://127.0.0.1:{server.server_address[1]}/tmy'):
                 path = Path(temp) / 'home.json'
                 quiet('new', path)
                 code, said = quiet('place', path, '--at', '47.123456, 14.234567', '--get-weather')
@@ -698,7 +698,7 @@ class Commands(unittest.TestCase):
                 path.write_text(text, encoding='utf-8')
                 code, said = quiet('check', path)
                 self.assertEqual(code, 1, text)
-                self.assertTrue(said.startswith('greenfield: '), said)
+                self.assertTrue(said.startswith('houseplan: '), said)
 
     def test_the_example_is_in_order(self):
         house = load(EXAMPLE)

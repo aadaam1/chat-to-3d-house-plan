@@ -1,20 +1,20 @@
 ---
 name: house-book
-description: Design a printed book about a greenfield house by hand, as HTML that prints to PDF, with checked numbers, the 3D pictures and the drawings. Use when someone wants a beautiful PDF, a brochure or a design book, more than the automatic study.
+description: Design a printed book about a house made with Chat to 3D House Plan, as HTML that prints to PDF, with checked numbers, the 3D pictures and the drawings. Use when someone wants a beautiful PDF, a brochure or a design book, more than the automatic study.
 ---
 
 # House book
 
-`greenfield book` prints a sound study that looks the same for every house. This skill makes the other kind: a book designed for this house and these people. You write the pages. The library supplies the drawings, the pictures and every number, and checks your pages before they are printed.
+`houseplan book` prints a sound study that looks the same for every house. This skill makes the other kind: a book designed for this house and these people. You write the pages. The library supplies the drawings, the pictures and every number, and checks your pages before they are printed.
 
 ## 1. Collect
 
 ```sh
-python3 -m greenfield status cottage.json      # simulated results still match the house
-python3 -m greenfield systems cottage.json     # what is still worth asking about running the house
-python3 -m greenfield facts cottage.json --all # every number, with how it is known
-python3 -m greenfield draw cottage.json
-python3 -m greenfield pictures cottage.json
+python3 -m houseplan status cottage.json      # simulated results still match the house
+python3 -m houseplan systems cottage.json     # what is still worth asking about running the house
+python3 -m houseplan facts cottage.json --all # every number, with how it is known
+python3 -m houseplan draw cottage.json
+python3 -m houseplan pictures cottage.json
 ```
 
 If the pictures look bare, use the `house-3d` skill first. Pictures carry the book, and no layout saves a weak one.
@@ -79,8 +79,8 @@ Keep the person's name, address, plot number and coordinates out unless they ask
 ## 6. Check, look, repeat
 
 ```sh
-python3 -m greenfield print "cottage book.html" --facts "cottage facts.json" --check
-python3 -m greenfield print "cottage book.html" --facts "cottage facts.json"
+python3 -m houseplan print "cottage book.html" --facts "cottage facts.json" --check
+python3 -m houseplan print "cottage book.html" --facts "cottage facts.json"
 ```
 
 The check finds numbers that are out of date or cannot be traced, pictures that are missing or too small, text that runs off a page, overlaps or is too small to read. Put every one right.

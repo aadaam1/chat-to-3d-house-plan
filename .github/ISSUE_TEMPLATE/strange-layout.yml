@@ -4,7 +4,7 @@ labels: ["layout"]
 body:
   - type: markdown
     attributes:
-      value: "Please use a safe copy, made with `python3 -m greenfield share house.json`. This page is public, so leave out addresses, positions and satellite pictures."
+      value: "Please use a safe copy, made with `python3 -m houseplan share house.json`. This page is public, so leave out addresses, positions and satellite pictures."
   - type: textarea
     id: strange
     attributes:
@@ -17,7 +17,7 @@ body:
     id: said
     attributes:
       label: "What did the checks say?"
-      description: "From `python3 -m greenfield rooms house.json --all`"
+      description: "From `python3 -m houseplan rooms house.json --all`"
       render: "text"
   - type: textarea
     id: file

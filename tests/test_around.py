@@ -11,18 +11,18 @@ from pathlib import Path
 
 import numpy as np
 
-from greenfield.__main__ import main
-from greenfield.around import START, merged, shadow_cost, sun_height, trace
-from greenfield.edit import change, start
-from greenfield.furniture import blocks, hinge, spots
-from greenfield.house import House, HouseError
-from greenfield.model import shapes, views
-from greenfield.review import prompts, things
-from greenfield.rooms import study
-from greenfield.scene import outside, rotation
-from greenfield.shade import reach, sun_hours
-from greenfield.share import clean
-from greenfield.weather import sun_path
+from houseplan.__main__ import main
+from houseplan.around import START, merged, shadow_cost, sun_height, trace
+from houseplan.edit import change, start
+from houseplan.furniture import blocks, hinge, spots
+from houseplan.house import House, HouseError
+from houseplan.model import shapes, views
+from houseplan.review import prompts, things
+from houseplan.rooms import study
+from houseplan.scene import outside, rotation
+from houseplan.shade import reach, sun_hours
+from houseplan.share import clean
+from houseplan.weather import sun_path
 
 DAY = 31 + 28 + 31 + 30 + 31 + 12 - 1  # 12 June, counted from 0
 

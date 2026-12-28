@@ -1,12 +1,12 @@
 # Taking part
 
-Thank you for looking in here. greenfield gets better mostly by meeting real houses and real people, so there is a lot to do without writing code.
+Thank you for looking in here. This project gets better mostly by meeting real houses and real people, so there is a lot to do without writing code.
 
 ## Without code
 
-**Show a strange layout.** The most useful report of all. Something passed every check and is still odd, or a check complains about something that is fine. Make a safe copy with `python3 -m greenfield share house.json`, look through the names it lists, and attach that copy to an [issue](../../issues/new/choose) with one sentence on what bothers you.
+**Show a strange layout.** The most useful report of all. Something passed every check and is still odd, or a check complains about something that is fine. Make a safe copy with `python3 -m houseplan share house.json`, look through the names it lists, and attach that copy to an [issue](../../issues/new/choose) with one sentence on what bothers you.
 
-**Fix a rule for your country.** The sets in `greenfield/standards.py` name their source and section. If one is wrong or old, send the official text. New countries are welcome with the same care.
+**Fix a rule for your country.** The sets in `houseplan/standards.py` name their source and section. If one is wrong or old, send the official text. New countries are welcome with the same care.
 
 **Try it with your assistant.** Say which one, what you asked, and where it got lost. Paste the part of the chat that went wrong, without private details.
 
@@ -17,8 +17,8 @@ Thank you for looking in here. greenfield gets better mostly by meeting real hou
 ## With code
 
 ```sh
-git clone https://github.com/aadaam1/greenfield
-cd greenfield
+git clone https://github.com/aadaam1/chat-to-3d-house-plan
+cd chat-to-3d-house-plan
 pip install numpy            # pyradiance as well, for the simulated year
 python3 tools/test_all.py
 ```
@@ -27,13 +27,13 @@ Tests that need Radiance or a browser are skipped when it is missing. One part a
 
 | Where | What |
 |---|---|
-| `greenfield/house.py` | Reads the house file and works out the geometry |
-| `greenfield/rooms.py`, `walk.py` | Room checks and walking paths |
-| `greenfield/review.py`, `around.py` | Facts for a fresh look, and neighbours from a picture |
-| `greenfield/drawing.py`, `book.py` | Plans, sides, sections and the PDF study |
-| `greenfield/model.py`, `web/` | The 3D model, the viewer and the editor |
-| `greenfield/light.py`, `heat.py`, `fabric.py` | The simulated year |
-| `greenfield/export.py`, `bim.py` | DXF, OBJ and IFC |
+| `houseplan/house.py` | Reads the house file and works out the geometry |
+| `houseplan/rooms.py`, `walk.py` | Room checks and walking paths |
+| `houseplan/review.py`, `around.py` | Facts for a fresh look, and neighbours from a picture |
+| `houseplan/drawing.py`, `book.py` | Plans, sides, sections and the PDF study |
+| `houseplan/model.py`, `web/` | The 3D model, the viewer and the editor |
+| `houseplan/light.py`, `heat.py`, `fabric.py` | The simulated year |
+| `houseplan/export.py`, `bim.py` | DXF, OBJ and IFC |
 | `skills/`, `agents/` | What the assistant reads |
 
 ### What we care about
@@ -47,7 +47,7 @@ Tests that need Radiance or a browser are skipped when it is missing. One part a
 - **No new dependencies** without talking about it first. NumPy is enough so far.
 - **Plain words**, in the interface, the docs and the comments.
 
-If you change a file named in `PHYSICS` in `greenfield/__main__.py`, earlier results count as out of date. Run the example year again: `python3 -m greenfield run examples/corner-house.json`.
+If you change a file named in `PHYSICS` in `houseplan/__main__.py`, earlier results count as out of date. Run the example year again: `python3 -m houseplan run examples/corner-house.json`.
 
 ### Before you send it
 

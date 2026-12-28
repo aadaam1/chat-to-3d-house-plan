@@ -12,12 +12,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'examples')]
 import make_weather  # noqa: E402
-from greenfield import __main__ as cli  # noqa: E402
-from greenfield.fabric import READY, construction  # noqa: E402
-from greenfield.heat import Network, is_night, openings, scenarios, simulate, warmer  # noqa: E402
-from greenfield.house import House, HouseError, inset, load, polygon_area  # noqa: E402
-from greenfield.light import Tracer, radiance, sky_patches, slant, solve, tree_factor  # noqa: E402
-from greenfield.weather import Weather, read, sun_path  # noqa: E402
+from houseplan import __main__ as cli  # noqa: E402
+from houseplan.fabric import READY, construction  # noqa: E402
+from houseplan.heat import Network, is_night, openings, scenarios, simulate, warmer  # noqa: E402
+from houseplan.house import House, HouseError, inset, load, polygon_area  # noqa: E402
+from houseplan.light import Tracer, radiance, sky_patches, slant, solve, tree_factor  # noqa: E402
+from houseplan.weather import Weather, read, sun_path  # noqa: E402
 
 try:
     radiance()

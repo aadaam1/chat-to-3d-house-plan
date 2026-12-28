@@ -14,10 +14,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from greenfield.heat import Network, by_zone, is_night, simulate  # noqa: E402
-from greenfield.house import House  # noqa: E402
-from greenfield.light import Tracer, solve  # noqa: E402
-from greenfield.weather import read  # noqa: E402
+from houseplan.heat import Network, by_zone, is_night, simulate  # noqa: E402
+from houseplan.house import House  # noqa: E402
+from houseplan.light import Tracer, solve  # noqa: E402
+from houseplan.weather import read  # noqa: E402
 
 # Lowest and highest reference result: heating MWh, cooling MWh, peak heating kW, peak cooling kW.
 LOADS = {
@@ -119,7 +119,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('weather', type=Path)
     rows = run(p.parse_args().weather.resolve())
-    print(f'{"case":15}{"result":18}{"greenfield":>11}{"lowest":>10}{"highest":>10}')
+    print(f'{"case":15}{"result":18}{"this":>11}{"lowest":>10}{"highest":>10}')
     for name, label, v, lo, hi in rows:
         print(f'{name:15}{label:18}{v:11.2f}{lo:10.2f}{hi:10.2f}  ' + ('' if lo <= v <= hi else f'outside by {v - (lo if v < lo else hi):+.2f}'))
     print(f'{sum(lo <= v <= hi for *_, v, lo, hi in rows)} of {len(rows)} inside the range of the reference programs')

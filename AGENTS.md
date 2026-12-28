@@ -1,4 +1,4 @@
-# Working with greenfield
+# Working with Chat to 3D House Plan
 
 This folder turns an idea for a house into a study: plan, 3D, room checks, a simulated year, costs and a PDF. People use it by talking to an AI. This page is for that AI, whichever one it is.
 
@@ -41,7 +41,7 @@ Run them from this folder. They need Python 3.10 or newer and NumPy. PDFs and pi
 
 | Command | Gives |
 |---|---|
-| `python3 -m greenfield new cottage.json` | A first furnished house to change |
+| `python3 -m houseplan new cottage.json` | A first furnished house to change |
 | `… edit cottage.json` | The editor in the browser |
 | `… check cottage.json`, `… rooms cottage.json` | Mistakes in the file, and how each room works |
 | `… review cottage.json` | Large plans, room pictures and plain facts, for judging a plan with fresh eyes |
@@ -75,4 +75,4 @@ If you cannot run commands here, say so. You can still talk through the brief, w
 
 ## Working on the library itself
 
-Run the tests with `python3 tools/test_all.py`. The files named in `PHYSICS` in `greenfield/__main__.py` decide the simulated results, so a change there makes earlier results out of date on purpose. Run `python3 tools/check_private.py` before every push. Examples hold invented houses and an invented climate only.
+Run the tests with `python3 tools/test_all.py`. The files named in `PHYSICS` in `houseplan/__main__.py` decide the simulated results, so a change there makes earlier results out of date on purpose. Run `python3 tools/check_private.py` before every push. Examples hold invented houses and an invented climate only.

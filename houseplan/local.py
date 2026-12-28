@@ -142,7 +142,7 @@ def plot_from_size(house, text):
 def fetch_weather(house, out):
     """A typical year for the place from the European Commission's PVGIS service. Sends the position rounded to a tenth of a degree and nothing else."""
     ask = dict(lat=f'{house.site["latitude"]:.1f}', lon=f'{house.site["longitude"]:.1f}', outputformat='epw')
-    call = urllib.request.Request(os.environ.get('GREENFIELD_PVGIS', SERVICE) + '?' + urllib.parse.urlencode(ask), headers={'User-Agent': 'greenfield-house-study'})
+    call = urllib.request.Request(os.environ.get('HOUSEPLAN_PVGIS', SERVICE) + '?' + urllib.parse.urlencode(ask), headers={'User-Agent': 'houseplan-study'})
     try:
         with urllib.request.urlopen(call, timeout=60) as reply:
             text = reply.read(20_000_000)

@@ -16,7 +16,7 @@ import urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
 
-from .book import WEB, browser
+from .book import PATIENCE, browser, WEB
 from .house import HouseError
 from .model import model
 from .page import sketch_of
@@ -167,7 +167,7 @@ def inspect(text, facts, folder):
 
 
 # Runs in the page once fonts and pictures are there. A sheet is any element with the class "sheet", or else each section.
-LOOK = r'''addEventListener('load',()=>{const tell=d=>{const p=document.createElement('pre');p.id='greenfield-look';p.textContent=JSON.stringify(d);document.body.append(p)};try{
+LOOK = r'''addEventListener('load',()=>{const tell=d=>{const p=document.createElement('pre');p.id='houseplan-look';p.textContent=JSON.stringify(d);document.body.append(p)};try{
 const out=[],sheets=document.querySelectorAll('.sheet').length?document.querySelectorAll('.sheet'):document.querySelectorAll('body section'),mm=96/25.4
 const said=e=>(e.textContent||e.alt||e.tagName).trim().replace(/\s+/g,' ').slice(0,50)
 sheets.forEach((s,i)=>{const b=s.getBoundingClientRect(),n=i+1,add=(e,t)=>out.push([n,t+': “'+said(e)+'”'])
@@ -188,7 +188,7 @@ function crop(e,s){if(e.tagName!=='IMG')return false;for(let p=e.parentElement;p
 tell({sheets:sheets.length,out:out.slice(0,80)})}catch(e){tell({sheets:0,out:[],error:String(e)})}})'''
 
 
-def chrome(source, *more, temp, wait=240):
+def chrome(source, *more, temp, wait=PATIENCE):
     tool = browser()
     if not tool:
         raise HouseError('No Chrome, Edge or Chromium was found. Open the page in any browser and print it from there')
@@ -209,7 +209,7 @@ def look(page, temp):
         done = chrome(f.name, '--window-size=1588,1123', '--virtual-time-budget=20000', '--dump-dom', temp=temp)
     finally:
         Path(f.name).unlink()
-    found = re.search(r'<pre id="greenfield-look">(.*?)</pre>', done.stdout, re.S)
+    found = re.search(r'<pre id="houseplan-look">(.*?)</pre>', done.stdout, re.S)
     if not found:
         raise HouseError('The browser could not lay out the page. Try again, or open it in a browser to see what is wrong')
     data = json.loads(html.unescape(found[1]))

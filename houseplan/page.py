@@ -157,7 +157,7 @@ class Editor:
                 self.reply('Not found', 'text/plain', 404)
 
             def do_POST(self):
-                if not self.local() or not secrets.compare_digest(self.headers.get('X-Greenfield', ''), editor.token):
+                if not self.local() or not secrets.compare_digest(self.headers.get('X-Houseplan', ''), editor.token):
                     return self.reply('{"error": "This page is out of date. Reload it"}', status=403)
                 try:
                     size = int(self.headers.get('Content-Length', 0))

@@ -1,6 +1,6 @@
 ---
 name: house-3d
-description: Hand draw the garden, terrace, carport, planting, stone, timber and details around a greenfield house in 3D, and take good pictures of it. Use when the plain model looks bare, when someone wants a scene, a view or a rendering, or before making a book about the house.
+description: Hand draw the garden, terrace, carport, planting, stone, timber and details around a house made with Chat to 3D House Plan, and take good pictures of it. Use when the plain model looks bare, when someone wants a scene, a view or a rendering, or before making a book about the house.
 ---
 
 # House in 3D
@@ -45,8 +45,8 @@ Work in this order, and take a picture after each step:
 ## 4. Take the pictures
 
 ```sh
-python3 -m greenfield pictures cottage.json --hour 17 --month 9
-python3 -m greenfield view cottage.json
+python3 -m houseplan pictures cottage.json --hour 17 --month 9
+python3 -m houseplan view cottage.json
 ```
 
 Good default light is a low sun from the side: 9:00 or 17:00 in June, 11:00 or 14:00 in winter. Noon looks flat.

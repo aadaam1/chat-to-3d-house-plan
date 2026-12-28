@@ -1,6 +1,6 @@
 # Pages to choose from
 
-Each line is a page: what it says, what carries it, and which facts it uses. Names in `code` are the start of fact names. Find more with `greenfield facts cottage.json --find "word"`.
+Each line is a page: what it says, what carries it, and which facts it uses. Names in `code` are the start of fact names. Find more with `houseplan facts cottage.json --find "word"`.
 
 ## Always
 

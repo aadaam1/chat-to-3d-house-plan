@@ -1,10 +1,10 @@
-# greenfield
+# Chat to 3D House Plan
 
-**Talk about the house you want. Get plans, a 3D model, a year of sun and heat, and a study you can take to an architect.**
+**Talk to an AI about the house you want. Get floor plans, a 3D model, a year of sun and heat, and a study you can take to an architect.**
 
 ![The demo house turns while its roof lifts off and the walls are cut down to the window sills](docs/cut-away.gif)
 
-greenfield is a free library that an AI assistant such as Claude or ChatGPT can use to design a house with you. You can also use it by hand, in your browser. One file describes the house, and everything else is made from it, so the plan, the 3D model and the numbers always show the same house.
+Chat to 3D House Plan is a free library that an AI assistant such as Claude or ChatGPT can use to design a house with you. You can also use it by hand, in your browser. One file describes the house, and everything else is made from it, so the plan, the 3D model and the numbers always show the same house.
 
 It is for ideas and comparison, before you pay anyone. It does not replace an architect, an engineer or an energy assessor.
 
@@ -13,7 +13,7 @@ It is for ideas and comparison, before you pay anyone. It does not replace an ar
 Paste this into an assistant that can read files and run Python, and change the last lines:
 
 ```text
-Help me design a house with https://github.com/aadaam1/greenfield
+Help me design a house with https://github.com/aadaam1/chat-to-3d-house-plan
 Get the repository, read AGENTS.md first, and follow it.
 
 We are two adults and two children. One of us works from home.
@@ -21,7 +21,7 @@ The plot is flat, about 30 by 45 m, with the street to the north.
 We want about 120 m², one storey, a big kitchen table and a wood stove.
 ```
 
-If your assistant cannot fetch the repository, [download it as a ZIP](https://github.com/aadaam1/greenfield/archive/refs/heads/main.zip) and attach it. In Claude Code, Codex, Gemini or Copilot, open the folder and just say what you want.
+If your assistant cannot fetch the repository, [download it as a ZIP](https://github.com/aadaam1/chat-to-3d-house-plan/archive/refs/heads/main.zip) and attach it. In Claude Code, Codex, Gemini or Copilot, open the folder and just say what you want.
 
 **A good brief is worth more than anything else you do.** Say who lives there, how a normal day goes, what you love and what you cannot stand. If you have them, add a satellite picture of the plot with its scale bar, photos of the neighbours' houses and a sketch on paper. Then expect a few rounds. The first version is there to disagree with.
 
@@ -47,8 +47,8 @@ You need Python 3.10 or newer. Download this folder, open a terminal in it, and 
 
 ```sh
 pip install numpy
-python3 -m greenfield new cottage.json
-python3 -m greenfield edit cottage.json
+python3 -m houseplan new cottage.json
+python3 -m houseplan edit cottage.json
 ```
 
 `new` gives you a furnished house to change. Add `--storeys 2`, `--shape L`, `--length 12`, `--climate cold` or `--latitude 60` to begin closer to your idea. `edit` opens it in your browser. Everything stays on your computer.
@@ -72,7 +72,7 @@ The walking paths start at the front door and go round the furniture. A gap unde
 **Does it make sense?** No rule can say that. A plan can pass every check and still have the stove in the one place where nobody sits. So the library makes the material for a fresh look, and a skill tells the assistant how to live in the plan for ten minutes before it shows you anything:
 
 ```sh
-python3 -m greenfield review cottage.json
+python3 -m houseplan review cottage.json
 ```
 
 You get a large plan, a picture of every room, and a plain list of what stands beside what, which way each thing opens and what every window looks at. Read it yourself as well. You know how you live.
@@ -86,8 +86,8 @@ You get a large plan, a picture of every room, and a plain list of what stands b
 A tall neighbour can decide where the terrace goes. Give your assistant a satellite picture with its scale bar, and photos of the buildings nearby. It marks the corners, and the library works out the rest: sizes from the scale, heights from the length of a shadow and the date, from something of known size in a photo, or from the number of storeys.
 
 ```sh
-python3 -m greenfield around cottage.json --template
-python3 -m greenfield around cottage.json --check
+python3 -m houseplan around cottage.json --template
+python3 -m houseplan around cottage.json --check
 ```
 
 Every height comes with a range. You see how many hours of sun each neighbour takes from each room, and which one building is worth measuring properly. The outlines are drawn back over your picture, so that you can see whether they fit. The pictures stay on your computer.
@@ -122,9 +122,9 @@ In Claude Code you can load the skills for any project with `claude --plugin-dir
 Homes are built for a place, so a study can know about it. All of this is optional.
 
 ```sh
-python3 -m greenfield place cottage.json --country Austria --plot 30x45
-python3 -m greenfield place cottage.json --at "47.1, 14.2" --corners "47.1001, 14.2001; 47.1001, 14.2005; 47.0997, 14.2005; 47.0997, 14.2001"
-python3 -m greenfield place cottage.json --skip
+python3 -m houseplan place cottage.json --country Austria --plot 30x45
+python3 -m houseplan place cottage.json --at "47.1, 14.2" --corners "47.1001, 14.2001; 47.1001, 14.2005; 47.0997, 14.2005; 47.0997, 14.2001"
+python3 -m houseplan place cottage.json --skip
 ```
 
 The country chooses a starting set of rules, the currency and the units. Sizes in the plan are then compared with those rules: ceiling heights, room areas, windows, doors, stairs, bedroom escape windows and distances to the boundary. Each rule names its source and section, and has a comfortable size beside it. `--skip` leaves all of it out and stops the questions.
@@ -141,7 +141,7 @@ This part traces light with [Radiance](https://www.radiance-online.org).
 
 ```sh
 pip install pyradiance
-python3 -m greenfield run examples/corner-house.json
+python3 -m houseplan run examples/corner-house.json
 ```
 
 Then open `examples/corner-house results/index.html`. The demo uses an invented climate. For your own house, `place cottage.json --get-weather` fetches a typical year from [PVGIS](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en), a service of the European Commission. It sends your position rounded to a tenth of a degree and nothing else. You can also set `weather` in the house file to an EPW file of your own. [Climate.OneBuilding](https://climate.onebuilding.org) has free ones for most of the world. If Radiance is already installed, put it on `PATH` or set `RADIANCE` to the folder that holds its `bin` and `lib`.
@@ -149,7 +149,7 @@ Then open `examples/corner-house results/index.html`. The demo uses an invented 
 ## What might it cost?
 
 ```sh
-python3 -m greenfield cost cottage.json --template
+python3 -m houseplan cost cottage.json --template
 ```
 
 This writes a price file with every item the house needs and no prices. Fill in a low and a high value with a source and a date, and run `cost cottage.json`. One published price per m² for a whole house is enough for a first range. The region and currency come from the place, or from `--region` and `--currency`. No prices ship with this library, because they differ by place and go out of date. The prices of the demo house are invented.
@@ -159,7 +159,7 @@ The `local-prices` skill has your assistant look prices up and write down where 
 ## What does it take to run?
 
 ```sh
-python3 -m greenfield systems cottage.json --template
+python3 -m houseplan systems cottage.json --template
 ```
 
 This starts a small file for the people, the heating, solar panels, rain and energy prices. Leave open what you do not know. The study then shows heat for each room on the coldest day, fresh air in and out, power made and bought month by month, the size of a rain tank, and hours of sun on the terrace. What the library had to assume is marked as assumed. An installer or engineer sizes the real thing.
@@ -167,7 +167,7 @@ This starts a small file for the people, the heating, solar panels, rain and ene
 ## Pictures that look real
 
 ```sh
-python3 -m greenfield pictures cottage.json
+python3 -m houseplan pictures cottage.json
 ```
 
 This saves the 3D views, and beside them a prompt for each one, for ChatGPT or any other image generator that takes a picture as a start. The picture fixes the design, and the prompt says what must stay and what the room is made of. Compare the result with the original, because generators like to move windows. Call it an artist's impression, and never read a size from it. An online generator receives your picture, so decide first whether you want that.
@@ -175,9 +175,9 @@ This saves the 3D views, and beside them a prompt for each one, for ChatGPT or a
 ## Pages of your own
 
 ```sh
-python3 -m greenfield facts cottage.json
-python3 -m greenfield pictures cottage.json
-python3 -m greenfield print "cottage book.html" --facts "cottage facts.json"
+python3 -m houseplan facts cottage.json
+python3 -m houseplan pictures cottage.json
+python3 -m houseplan print "cottage book.html" --facts "cottage facts.json"
 ```
 
 `facts` writes every number to one file, each with how it is known. A page names a fact in place of typing it: `<b data-fact="heating.year"></b>`. `print` fills the numbers in, so they follow the house when it changes. It also points out numbers nobody can trace, missing pictures, and text that runs off the page, overlaps or is too small. The checks cannot tell whether the words are true or the page is good, so read it yourself.
@@ -187,7 +187,7 @@ python3 -m greenfield print "cottage book.html" --facts "cottage facts.json"
 ![Four pages of the study: the numbered plan, the four sides with shadows, two sections and the list of windows and doors](docs/drawings.jpg)
 
 ```sh
-python3 -m greenfield draw cottage.json
+python3 -m houseplan draw cottage.json
 ```
 
 | File | For | Holds |

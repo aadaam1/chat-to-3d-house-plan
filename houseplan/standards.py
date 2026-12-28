@@ -55,7 +55,7 @@ FR = law('Décret 2002-120 on decent housing, France', 'https://www.sites-cites.
 OH = law('Residential Code of Ohio, chapter 3, based on the US model code', 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-3-01', '')
 MN = law('Minnesota Rules 1309.0305, based on the US model code', 'https://www.revisor.mn.gov/rules/1309.0305/', '')
 BC = law('Boulder County handout B32, on the 2021 model code', 'https://bouldercounty.gov/property-and-land/land-use/building/building-publications/residential-stairways-handrails-ramps-and-guards-b32/', '')
-OWN = law("Greenfield's own starting point, near the middle of the national rules it knows", '', '')
+OWN = law("This library's own starting point, near the middle of the national rules it knows", '', '')
 SUMMARY = 'Read only in a summary of the text. Check it.'
 PLAN = 'Applies where the local plan has adopted it.'
 

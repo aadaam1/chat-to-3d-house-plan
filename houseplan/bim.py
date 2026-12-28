@@ -390,5 +390,5 @@ def ifc(house, when=None):
         if parts:
             f.relate('IfcRelContainedInSpatialStructure', parts, storey, key=f'parts {z}')
     stamp = (when or datetime.now(timezone.utc)).strftime('%Y-%m-%dT%H:%M:%S')
-    head = ['ISO-10303-21;', 'HEADER;', "FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');", f"FILE_NAME({text(house.name + '.ifc')},'{stamp}',(''),(''),'greenfield','greenfield','');", "FILE_SCHEMA(('IFC4'));", 'ENDSEC;', 'DATA;']
+    head = ['ISO-10303-21;', 'HEADER;', "FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');", f"FILE_NAME({text(house.name + '.ifc')},'{stamp}',(''),(''),'Chat to 3D House Plan','Chat to 3D House Plan','');", "FILE_SCHEMA(('IFC4'));", 'ENDSEC;', 'DATA;']
     return '\n'.join([*head, *f.lines, 'ENDSEC;', 'END-ISO-10303-21;', ''])

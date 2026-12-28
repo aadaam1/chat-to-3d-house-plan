@@ -1,6 +1,6 @@
 ---
 name: house-surroundings
-description: Read satellite pictures, map screenshots and photos of the neighbourhood, and put the surrounding buildings and trees around a greenfield house with estimated heights, so that shade, light, views and 3D are closer to the truth. Use when someone gives a picture from above or photos of the plot, or mentions a tall neighbour, shade or a view to protect.
+description: Read satellite pictures, map screenshots and photos of the neighbourhood, and put the surrounding buildings and trees around a house made with Chat to 3D House Plan, with estimated heights, so that shade, light, views and 3D are closer to the truth. Use when someone gives a picture from above or photos of the plot, or mentions a tall neighbour, shade or a view to protect.
 ---
 
 # House surroundings
@@ -24,7 +24,7 @@ If the plot has no buildings within about three times their height, say that it 
 ## 2. Start the file
 
 ```sh
-python3 -m greenfield around cottage.json --template
+python3 -m houseplan around cottage.json --template
 ```
 
 This starts `cottage around.json`. `HOUSE-FILE.md` lists every field. All points in the picture are `[x, y]` in pixels from its top left corner.
@@ -57,7 +57,7 @@ Do not trace what you cannot see. Write down what is unclear and ask.
 ## 4. Check it by eye
 
 ```sh
-python3 -m greenfield around cottage.json --check
+python3 -m houseplan around cottage.json --check
 ```
 
 This changes nothing. It prints each height with its range, says when two clues disagree, and saves `cottage around.png`, your outlines drawn back over the picture. **Open it.** Outlines that sit beside the walls mean the scale, the north or the house point is off. Correct and repeat.

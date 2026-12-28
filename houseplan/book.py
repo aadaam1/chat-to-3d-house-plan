@@ -31,6 +31,9 @@ from .standards import SETS
 from .systems import check_systems
 from .units import other, words
 
+# Without a graphics card the 3D pages are drawn by the processor, and a small busy machine needs minutes for that.
+PATIENCE = 600
+
 HEAT, SUN = '#c2632f', '#2c6fa3'
 SCALES = (50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000)
 WIDE, HIGH = 392, 232  # mm for drawings on an A3 sheet
@@ -587,8 +590,8 @@ def document(house, folder, prices=None, local=None, systems=None):
 
 def browser():
     """An installed browser that can print without a window."""
-    if os.environ.get('GREENFIELD_BROWSER'):
-        return os.environ['GREENFIELD_BROWSER']
+    if os.environ.get('HOUSEPLAN_BROWSER'):
+        return os.environ['HOUSEPLAN_BROWSER']
     if sys.platform == 'darwin':
         places = [f'{root}/{a}.app/Contents/MacOS/{a}' for root in ('/Applications', str(Path.home() / 'Applications')) for a in ('Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser')]
     elif os.name == 'nt':
@@ -614,7 +617,7 @@ def make(house, folder, out, prices=None, local=None, systems=None):
         call = [tool, '--headless=new', f'--user-data-dir={temp}/profile', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking',
                 '--enable-unsafe-swiftshader', '--no-pdf-header-footer', f'--print-to-pdf={made}', src.as_uri()]
         try:
-            done = subprocess.run(call, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
+            done = subprocess.run(call, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=PATIENCE)
         except subprocess.TimeoutExpired:
             raise HouseError('The browser took too long to print the study') from None
         if not made.exists() or made.stat().st_size < 1000:

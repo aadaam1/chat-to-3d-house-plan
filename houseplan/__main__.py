@@ -1,4 +1,4 @@
-"""Command line. Run "python3 -m greenfield --help"."""
+"""Command line. Run "python3 -m houseplan --help"."""
 import argparse
 import datetime
 import hashlib
@@ -132,7 +132,7 @@ def cost(house, args):
         print(f'{out}\n{len(need)} of {len(data["items"])} prices to fill in: {", ".join(need)}' if need else f'{out}\nEvery item has a price')
         return
     if not path:
-        raise HouseError(f'there is no price file yet. Start one with: greenfield cost "{args.house}" --template')
+        raise HouseError(f'there is no price file yet. Start one with: houseplan cost "{args.house}" --template')
     result = estimate(house, read_prices(path))
     print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else show(result))
 
@@ -419,7 +419,7 @@ def main(argv=None):
     for out in (sys.stdout, sys.stderr):
         if hasattr(out, 'reconfigure'):
             out.reconfigure(encoding='utf-8', errors='replace')
-    p = argparse.ArgumentParser(prog='greenfield', description='Early studies of a house described in one file: layout, drawings, 3D, light, sun and heat.')
+    p = argparse.ArgumentParser(prog='houseplan', description='Early studies of a house described in one file: layout, drawings, 3D, light, sun and heat.')
     p.add_argument('--version', action='version', version=__version__)
     sub = p.add_subparsers(dest='command', required=True)
     for name, text in (('new', 'write a first house file'), ('edit', 'change the layout in your browser'), ('review', 'pictures and plain facts for judging a plan with fresh eyes'), ('check', 'check the house file and measure it'),
@@ -577,7 +577,7 @@ def main(argv=None):
             print(folder / 'index.html')
         return 0
     except (HouseError, ArithmeticError, OSError, subprocess.SubprocessError) as err:
-        print(f'greenfield: {err}', file=sys.stderr)
+        print(f'houseplan: {err}', file=sys.stderr)
         return 1
 
 

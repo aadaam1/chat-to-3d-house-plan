@@ -13,9 +13,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from test_tools import EXAMPLE, STARTERS, starter  # noqa: E402
 
-from greenfield import bim, drawing, export, measure, report, shade  # noqa: E402
-from greenfield.house import House, load, polygon_area  # noqa: E402
-from greenfield.rooms import study  # noqa: E402
+from houseplan import bim, drawing, export, measure, report, shade  # noqa: E402
+from houseplan.house import House, load, polygon_area  # noqa: E402
+from houseplan.rooms import study  # noqa: E402
 
 
 class Areas(unittest.TestCase):

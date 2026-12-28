@@ -1,6 +1,6 @@
 ---
 name: house-review
-description: Look at a greenfield floor plan with fresh eyes and say what is strange about it, such as a fridge that opens into your way, a stove under a window, a blocked view or a cupboard nobody can reach. Use when someone asks whether a layout makes sense, and always before showing a first version or a changed plan.
+description: Look with fresh eyes at a floor plan made with Chat to 3D House Plan and say what is strange about it, such as a fridge that opens into your way, a stove under a window, a blocked view or a cupboard nobody can reach. Use when someone asks whether a layout makes sense, and always before showing a first version or a changed plan.
 ---
 
 # House review
@@ -12,7 +12,7 @@ There is no list of mistakes here on purpose. A list finds the last house's mist
 ## 1. Get the pictures
 
 ```sh
-python3 -m greenfield review cottage.json
+python3 -m houseplan review cottage.json
 ```
 
 This writes a folder `cottage review` with a large plan of each storey, pictures of every room, and `what stands where.md`, which says for each piece what is beside it, which way it opens, how much floor is in front of it, and what each window looks at.
@@ -47,7 +47,7 @@ Take the pieces one at a time and finish the sentence "It stands here because…
 
 ## 5. Say what you found
 
-Now run `python3 -m greenfield rooms cottage.json --all` and add what it finds that you missed.
+Now run `python3 -m houseplan rooms cottage.json --all` and add what it finds that you missed.
 
 For each finding, write four short things:
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from greenfield.weather import sun_path  # noqa: E402
+from houseplan.weather import sun_path  # noqa: E402
 
 
 def write(path, latitude, longitude, offset, elevation, mean, swing, seed=1):

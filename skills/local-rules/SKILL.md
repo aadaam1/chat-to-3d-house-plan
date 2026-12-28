@@ -1,6 +1,6 @@
 ---
 name: local-rules
-description: Find the building rules that apply to a greenfield house study, such as ceiling heights, room sizes, stairs, windows and distances to the boundary, and write them into its local file with sources. Use when someone names a country, region or plot, asks what sizes are required or usual, or hands over a local building document.
+description: Find the building rules that apply to a Chat to 3D House Plan study, such as ceiling heights, room sizes, stairs, windows and distances to the boundary, and write them into its local file with sources. Use when someone names a country, region or plot, asks what sizes are required or usual, or hands over a local building document.
 ---
 
 # Local rules
@@ -10,7 +10,7 @@ The aim is a short list of sizes the plan can be compared with, each with a sour
 ## 1. Start from what is known
 
 ```sh
-python3 -m greenfield place cottage.json --country Austria --region Tyrol
+python3 -m houseplan place cottage.json --country Austria --region Tyrol
 ```
 
 This picks a starting set when there is one, compares the plan and lists what is still open. `--rules europe` and `--rules us` are general starting points. They are not the law of any one place.
@@ -61,7 +61,7 @@ Add each rule to `rules` in `cottage local.json`. `HOUSE-FILE.md` lists the name
 ## 5. Compare and explain
 
 ```sh
-python3 -m greenfield place cottage.json
+python3 -m houseplan place cottage.json
 ```
 
 Tell the person which sizes fall short, by how much, and what the smallest change would be. Name the source. Say "meets" or "is below", never "legal" or "approved". Do not change the layout until they agree.

@@ -1,6 +1,6 @@
 ---
 name: local-prices
-description: Find current local building prices for a greenfield house study and write them into its price file with sources and dates. Use when someone asks what a house concept might cost, or wants to refresh or check prices in a price file.
+description: Find current local building prices for a Chat to 3D House Plan study and write them into its price file with sources and dates. Use when someone asks what a house concept might cost, or wants to refresh or check prices in a price file.
 ---
 
 # Local prices
@@ -10,8 +10,8 @@ The aim is an honest range for each item, with sources anyone can check. A missi
 ## 1. Set up the file
 
 ```sh
-python3 -m greenfield place cottage.json --country Ireland
-python3 -m greenfield cost cottage.json --template
+python3 -m houseplan place cottage.json --country Ireland
+python3 -m houseplan cost cottage.json --template
 ```
 
 The region and the currency come from the place. Give `--region` and `--currency` to use others.
@@ -65,7 +65,7 @@ With many items, hand groups of three or four to the `price-finder` agent at the
 ## 5. Check it
 
 ```sh
-python3 -m greenfield cost cottage.json
+python3 -m houseplan cost cottage.json
 ```
 
 The command compares the total with `whole_house`. If it lies far outside, look for a wrong unit, tax counted twice or an item that is missing, and explain the gap. Never adjust prices just to close it.

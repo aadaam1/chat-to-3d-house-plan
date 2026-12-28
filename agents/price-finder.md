@@ -1,6 +1,6 @@
 ---
 name: price-finder
-description: Looks up current local building prices for a few items of a greenfield price file and returns ranges with sources and dates. Use for groups of three or four items at a time.
+description: Looks up current local building prices for a few items of a Chat to 3D House Plan price file and returns ranges with sources and dates. Use for groups of three or four items at a time.
 tools: WebSearch, WebFetch, Read
 ---
 

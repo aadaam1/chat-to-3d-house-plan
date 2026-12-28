@@ -173,7 +173,7 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 
 ## The systems file
 
-`cottage systems.json`, beside `cottage.json`. Start it with `greenfield systems cottage.json --template`. Leave out or set to `null` what you do not know, and the study uses a rule of thumb and says so.
+`cottage systems.json`, beside `cottage.json`. Start it with `houseplan systems cottage.json --template`. Leave out or set to `null` what you do not know, and the study uses a rule of thumb and says so.
 
 | Field | Meaning |
 |---|---|

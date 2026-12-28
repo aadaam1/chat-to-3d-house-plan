@@ -63,9 +63,9 @@ Place the terrace, the path from the car, bins, the shed, washing lines and the 
 Look at it with the `house-review` skill first. It is about what strikes a stranger as odd, and that comes before any rule.
 
 ```sh
-python3 -m greenfield check cottage.json
-python3 -m greenfield rooms cottage.json --all
-python3 -m greenfield draw cottage.json
+python3 -m houseplan check cottage.json
+python3 -m houseplan rooms cottage.json --all
+python3 -m houseplan draw cottage.json
 ```
 
 Fix every `FIX`. Talk over `tight`. Then look at the plan and answer in words, for yourself:

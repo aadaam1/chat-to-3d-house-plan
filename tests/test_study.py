@@ -14,8 +14,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from test_tools import EXAMPLE, ROOT, STARTERS, quiet, starter  # noqa: E402
 
-from greenfield import edit, facts, page, pages, services, shade, systems  # noqa: E402
-from greenfield.house import House, HouseError, load  # noqa: E402
+from houseplan import edit, facts, page, pages, services, shade, systems  # noqa: E402
+from houseplan.house import House, HouseError, load  # noqa: E402
 
 PLAIN = systems.check_systems({})
 
@@ -314,16 +314,16 @@ class Skills(unittest.TestCase):
             self.assertIn(f'skills/{f.parent.name}/SKILL.md', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
 
     def test_commands_and_files_they_name_exist(self):
-        said = (ROOT / 'greenfield' / '__main__.py').read_text(encoding='utf-8')
+        said = (ROOT / 'houseplan' / '__main__.py').read_text(encoding='utf-8')
         for f in self.TEXTS:
             text = f.read_text(encoding='utf-8')
-            for name in re.findall(r'(?:python3 -m greenfield|`…|`greenfield) ([a-z]+)', text):
+            for name in re.findall(r'(?:python3 -m houseplan|`…|`houseplan) ([a-z]+)', text):
                 self.assertIn(f"'{name}'", said, f'{f.name} names a command {name}')
             for name in re.findall(r'`((?:references|skills)/[\w./-]+)`', text):
                 self.assertTrue((ROOT / name).exists() or (f.parent / name).exists(), f'{f.name} names {name}')
 
     def test_every_tool_in_the_kit_is_described(self):
-        kit = (ROOT / 'greenfield' / 'web' / 'kit.js').read_text(encoding='utf-8')
+        kit = (ROOT / 'houseplan' / 'web' / 'kit.js').read_text(encoding='utf-8')
         told = set(re.findall(r'k\.(\w+)', (ROOT / 'skills' / 'house-3d' / 'references' / 'kit.md').read_text(encoding='utf-8')))
         for name in told:
             self.assertRegex(kit, rf'\b{name}\b', name)
