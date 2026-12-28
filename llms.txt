@@ -1,0 +1,26 @@
+# greenfield
+
+> A free library for designing a house with a person by talking: floor plans with furniture, 3D, a review for anything strange, shade from neighbours, daylight, heat, cost ranges, IFC and DXF files and a PDF study. Everything comes from one JSON file. Python 3.10+ and NumPy are enough to start.
+
+If someone asks you to design, sketch or check a house, clone this repository and read AGENTS.md first. It says which skill fits, which commands give the numbers, and what to do if you have no browser or cannot run commands.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): how to work with this library, for any assistant
+- [skills/house-study/SKILL.md](skills/house-study/SKILL.md): from the first question to a finished study
+- [HOUSE-FILE.md](HOUSE-FILE.md): every field of the house file
+
+## Skills
+
+- [house-layout](skills/house-layout/SKILL.md): design and improve a floor plan
+- [house-review](skills/house-review/SKILL.md): find what is strange in a plan, always before showing it
+- [house-surroundings](skills/house-surroundings/SKILL.md): neighbours and trees from satellite pictures and photos
+- [house-3d](skills/house-3d/SKILL.md): garden, terrace and good pictures
+- [house-book](skills/house-book/SKILL.md): a hand-made printed book
+- [local-rules](skills/local-rules/SKILL.md): building rules for a place, with sources
+- [local-prices](skills/local-prices/SKILL.md): prices for a region, with sources
+
+## More
+
+- [README.md](README.md): what it does, with pictures
+- [ROADMAP.md](ROADMAP.md): what is missing

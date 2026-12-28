@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<!-- The look: two typefaces, three or four colours, one grid, one memorable thing. Write yours here first.
+     Then print and check:  python3 -m greenfield print "cottage book.html" --facts "cottage facts.json" -->
+<meta charset="utf-8">
+<title>A house</title>
+<style>
+@page { size: 420mm 297mm; margin: 0 }
+* { box-sizing: border-box }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+body { margin: 0; font: 4mm/1.5 Helvetica, Arial, sans-serif }
+.sheet { position: relative; width: 420mm; height: 297mm; padding: 16mm; overflow: hidden; break-after: page }
+.sheet:last-of-type { break-after: auto }
+h1, h2, h3, p, figure { margin: 0 }
+img { display: block; width: 100%; height: 100%; object-fit: cover }
+@media screen { body { background: #ddd } .sheet { margin: 6mm auto; background: #fff } }
+/* Your design starts here. */
+</style>
+
+<section class="sheet">
+  <h1 data-fact="house.name"></h1>
+  <!-- Pictures that reach the edge of the paper carry data-bleed. -->
+</section>
+
+<section class="sheet">
+  <h2>Say what this page is about</h2>
+  <p>The floor is <b data-fact="house.floor"></b>.</p>
+</section>
+</html>

@@ -1,0 +1,24 @@
+[project]
+name = "greenfield"
+version = "0.8.0"
+description = "Sketch a house, furnish it, walk through it in 3D and test it: layout, room checks, daylight, heat and cost ranges from one file"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+light = ["pyradiance"]
+
+[project.scripts]
+greenfield = "greenfield.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["greenfield"]
+
+[tool.setuptools.package-data]
+greenfield = ["web/*"]

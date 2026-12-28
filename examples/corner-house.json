@@ -1,0 +1,112 @@
+{
+  "format": 2,
+  "name": "Corner House",
+  "notes": "An invented house on an invented plot, with invented weather. It shows what a house file can hold.",
+  "site": {"latitude": 44, "longitude": -72, "elevation": 300, "bearing": -20, "ground_level": -0.2, "weather": "invented-weather.epw"},
+  "day": [8, 18],
+  "insulation": "good",
+  "constructions": {"wall": "timber frame", "roof": "timber roof", "floor": "concrete slab", "door": {"u": 1.0}},
+  "rooms": [
+    {"id": "Living", "outline": [[0, 0], [7.4, 0], [7.4, 6], [0, 6]], "open_to_roof": true, "goal_lx": 200},
+    {"id": "Study", "outline": [[7.5, 0], [10, 0], [12, 2], [12, 4.4], [7.5, 4.4]], "height": 2.6, "goal_lx": 300},
+    {"id": "Hall", "outline": [[7.5, 4.5], [12, 4.5], [12, 5.9], [8.7, 5.9], [8.7, 11], [7.5, 11]], "height": 2.6, "goal_lx": 100, "grid_height": 0.1},
+    {"id": "Bath", "outline": [[8.8, 6], [12, 6], [12, 7.9], [8.8, 7.9]], "height": 2.6, "goal_lx": 200},
+    {"id": "Small bedroom", "outline": [[8.8, 8], [12, 8], [12, 11], [8.8, 11]], "height": 2.6, "goal_lx": 150},
+    {"id": "Bedroom", "outline": [[7.5, 11.1], [12, 11.1], [12, 15], [7.5, 15]], "height": 2.6, "goal_lx": 150}
+  ],
+  "walls": [
+    {"id": "South", "from": [-0.27, -0.135], "to": [10.053, -0.135], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Terrace doors", "at": 3.67, "width": 4.2, "sill": 0.02, "head": 2.3, "panes": 3, "opens": 0.3},
+      {"id": "Study south", "at": 9.07, "width": 1.2, "sill": 0.9, "head": 2.3}]},
+    {"id": "Corner", "from": [10.053, -0.135], "to": [12.135, 1.947], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Study corner", "at": 1.473, "width": 1.6, "sill": 0.9, "head": 2.3, "panes": 2}]},
+    {"id": "East", "from": [12.135, 1.947], "to": [12.135, 15.27], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Front door", "kind": "door", "at": 3.253, "width": 1.0, "sill": 0, "head": 2.3},
+      {"id": "Bath east", "at": 4.973, "width": 0.8, "sill": 1.5, "head": 2.3, "glazing": "obscured"},
+      {"id": "Small bedroom east", "at": 7.573, "width": 1.5, "sill": 0.9, "head": 2.3, "panes": 2},
+      {"id": "Bedroom east", "at": 11.073, "width": 1.5, "sill": 0.9, "head": 2.3, "panes": 2}]},
+    {"id": "North", "from": [12.27, 15.135], "to": [7.23, 15.135], "thickness": 0.27, "top": "roof"},
+    {"id": "Bedroom wing west", "from": [7.365, 15.27], "to": [7.365, 6.135], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Bedroom west", "at": 2.17, "width": 0.9, "sill": 0.9, "head": 2.3}]},
+    {"id": "Living north", "from": [7.5, 6.135], "to": [-0.27, 6.135], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Kitchen north", "at": 4, "width": 1.8, "sill": 1.1, "head": 2.3, "panes": 2}]},
+    {"id": "West", "from": [-0.135, 6.27], "to": [-0.135, -0.27], "thickness": 0.27, "top": "roof", "openings": [
+      {"id": "Living west", "at": 2.27, "width": 1.2, "sill": 0.9, "head": 2.3},
+      {"id": "Sloping west", "outline": [[3.67, 2.4], [5.87, 2.4], [5.87, 3.5], [3.67, 3.1]]}]},
+    {"id": "Brick spine", "from": [7.45, 0], "to": [7.45, 6.1], "thickness": 0.1, "top": "roof", "construction": "brick wall", "openings": [
+      {"id": "Living opening", "kind": "open", "at": 5.2, "width": 1.1, "sill": 0, "head": 2.3}]},
+    {"id": "Study wall", "from": [7.4, 4.45], "to": [12, 4.45], "thickness": 0.1, "top": 2.6, "openings": [
+      {"id": "Study door", "kind": "door", "at": 1.0, "width": 0.9, "sill": 0, "head": 2.1}]},
+    {"id": "Bath south", "from": [8.7, 5.95], "to": [12, 5.95], "thickness": 0.1, "top": 2.6},
+    {"id": "Hall east", "from": [8.75, 5.9], "to": [8.75, 11], "thickness": 0.1, "top": 2.6, "openings": [
+      {"id": "Bath door", "kind": "door", "at": 1.1, "width": 0.8, "sill": 0, "head": 2.1},
+      {"id": "Small bedroom door", "kind": "door", "at": 3.6, "width": 0.9, "sill": 0, "head": 2.1}]},
+    {"id": "Bath north", "from": [8.7, 7.95], "to": [12, 7.95], "thickness": 0.1, "top": 2.6},
+    {"id": "Bedroom wall", "from": [7.4, 11.05], "to": [12, 11.05], "thickness": 0.1, "top": 2.6, "openings": [
+      {"id": "Bedroom door", "kind": "door", "at": 0.7, "width": 0.9, "sill": 0, "head": 2.1}]}
+  ],
+  "surfaces": [
+    {"id": "Living roof", "roof": true, "points": [[-1, -1.4, 4.0], [7.5, -1.4, 4.0], [7.5, 7, 2.9], [-1, 7, 2.9]]},
+    {"id": "Flat roof south", "roof": true, "points": [[7.5, -0.8, 2.85], [12.8, -0.8, 2.85], [12.8, 7, 2.85], [7.5, 7, 2.85]]},
+    {"id": "Flat roof north", "roof": true, "points": [[6.9, 7, 2.85], [12.8, 7, 2.85], [12.8, 15.8, 2.85], [6.9, 15.8, 2.85]]},
+    {"id": "Terrace", "material": "paving", "points": [[-0.27, -3.4, -0.05], [7.4, -3.4, -0.05], [7.4, -0.27, -0.05], [-0.27, -0.27, -0.05]]}
+  ],
+  "boxes": [
+    {"id": "Stove", "kind": "stove", "faces": "west", "min": [6.93, 3.45, 0], "max": [7.38, 4.0, 1.0]},
+    {"id": "Kitchen", "kind": "kitchen", "min": [0.7, 5.4, 0.0], "max": [4.3, 6.0, 0.9], "faces": "south"},
+    {"id": "Fridge", "kind": "fridge", "min": [0.095, 5.35, 0.0], "max": [0.695, 6.0, 1.9], "faces": "south"},
+    {"id": "Wall units", "kind": "wall units", "min": [0.7, 5.65, 1.45], "max": [2.52, 6.0, 2.15], "faces": "south"},
+    {"id": "Table", "kind": "table", "min": [1.5, 2.4, 0.0], "max": [2.4, 4.3, 0.75]},
+    {"id": "Sofa", "kind": "sofa", "min": [6.48, 0.0, 0.0], "max": [7.4, 2.5, 0.8], "faces": "west"},
+    {"id": "Coffee table", "kind": "coffee table", "min": [5.48, 0.7, 0.0], "max": [6.06, 1.8, 0.4], "faces": "west"},
+    {"id": "Armchair", "kind": "armchair", "min": [5.33, 2.15, 0.0], "max": [6.19, 3.01, 0.8], "faces": "south"},
+    {"id": "Lamp", "kind": "lamp", "min": [6.94, 2.56, 0.0], "max": [7.34, 2.96, 1.6]},
+    {"id": "Rug", "kind": "rug", "min": [4.93, 0.05, 0.0], "max": [6.73, 2.45, 0.012], "faces": "west"},
+    {"id": "Bookshelf", "kind": "shelves", "min": [0.0, 0.0, 0.0], "max": [0.3, 2.4, 2.0], "faces": "east"},
+    {"id": "Desk", "kind": "desk", "min": [8.1, 0.0, 0.0], "max": [9.7, 0.7, 0.74], "faces": "north"},
+    {"id": "Bookshelf 2", "kind": "shelves", "min": [11.7, 2.0, 0.0], "max": [12.0, 4.4, 2.0], "faces": "west"},
+    {"id": "Reading chair", "kind": "armchair", "min": [7.5, 1.55, 0.0], "max": [8.35, 2.4, 0.8], "faces": "east"},
+    {"id": "Coats", "kind": "coats", "min": [8.7, 5.52, 0.0], "max": [10.1, 5.9, 1.95], "faces": "south"},
+    {"id": "Bath", "kind": "bath", "min": [11.25, 6.0, 0.0], "max": [12.0, 7.7, 0.55], "faces": "west"},
+    {"id": "Toilet", "kind": "toilet", "min": [10.1, 6.0, 0.0], "max": [10.48, 6.6, 0.8], "faces": "north"},
+    {"id": "Washbasin", "kind": "basin", "min": [8.8, 6.0, 0.0], "max": [9.7, 6.46, 0.85], "faces": "north"},
+    {"id": "Bed", "kind": "bed", "min": [8.8, 10.05, 0.0], "max": [10.85, 11.0, 0.5], "faces": "east"},
+    {"id": "Wardrobe", "kind": "cupboard", "min": [8.8, 8.0, 0.0], "max": [10.6, 8.6, 2.2], "faces": "north"},
+    {"id": "Desk 2", "kind": "desk", "min": [10.8, 8.0, 0.0], "max": [12.0, 8.7, 0.74], "faces": "north"},
+    {"id": "Plant", "kind": "plant", "min": [11.38, 10.38, 0.0], "max": [11.94, 10.94, 1.3]},
+    {"id": "Bed 2", "kind": "bed", "min": [8.85, 12.92, 0.0], "max": [10.65, 15.0, 0.5], "faces": "south"},
+    {"id": "Bedside table", "kind": "bedside table", "min": [8.38, 14.62, 0.0], "max": [8.83, 15.0, 0.5], "faces": "south"},
+    {"id": "Bedside table 2", "kind": "bedside table", "min": [10.67, 14.62, 0.0], "max": [11.12, 15.0, 0.5], "faces": "south"},
+    {"id": "Wardrobe 2", "kind": "cupboard", "min": [9.6, 11.1, 0.0], "max": [12.0, 11.7, 2.2], "faces": "north"},
+    {"id": "Drawers", "kind": "cupboard", "min": [7.5, 13.4, 0.0], "max": [8.1, 14.6, 0.85], "faces": "east"},
+    {"id": "Rug 2", "kind": "rug", "min": [8.4, 12.5, 0.0], "max": [11.1, 13.95, 0.012], "faces": "south"},
+    {"id": "Plant 2", "kind": "plant", "min": [11.38, 14.38, 0.0], "max": [11.94, 14.94, 1.3]}
+  ],
+  "light_tubes": [
+    {"id": "Hall tube", "centre": [8.1, 8.6, 2.58]}
+  ],
+  "work_areas": [
+    {"id": "Kitchen worktop", "rect": [0.7, 5.4, 4.3, 6.0], "height": 0.92, "margin": 0.12, "goal_lx": 500},
+    {"id": "Desk top", "rect": [8.1, 0.0, 9.7, 0.7], "height": 0.76, "margin": 0.12, "goal_lx": 500}
+  ],
+  "heat": {"air_changes": 0.4, "heat_recovery": 0.75},
+  "screens": [
+    {"name": "terrace awning", "openings": ["Terrace doors"], "months": [5, 6, 7, 8, 9], "from_hour": 10, "to_hour": 19, "cut": 0.7}
+  ],
+  "trials": [
+    {"name": "brick outer walls", "constructions": {"wall": "brick and insulation", "inner wall": "brick wall"}},
+    {"name": "passive insulation", "insulation": "passive"}
+  ],
+  "neighbours": [
+    {"id": "East house", "outline": [[20.89, 8.06], [29.86, 8.82], [30.99, -4.05], [21.96, -4.79]], "height": 8.2, "low": 6.9, "high": 9.4, "how": "its shadow on 12 June 2025", "eaves": 5.0},
+    {"id": "Barn", "outline": [[-6.21, -15.82], [12.77, -17.23], [12.21, -25.27], [-6.75, -23.8]], "height": 6.8, "low": 5.8, "high": 7.8, "how": "its shadow on 12 June 2025", "eaves": 4.0},
+    {"id": "Flats", "outline": [[-27.99, 17.23], [-16.06, 17.87], [-15.06, -1.16], [-26.97, -1.74]], "height": 9.6, "low": 8.1, "high": 10.9, "how": "its shadow on 12 June 2025"},
+    {"id": "Garage", "outline": [[21.4, 19.64], [25.39, 19.91], [25.84, 13.42], [21.85, 13.15]], "height": 2.7, "low": 2.2, "high": 3.2, "how": "its shadow on 12 June 2025"}
+  ],
+  "trees": [
+    {"centre": [-6.04, -4.12, 3.86], "radius": 2.34, "leaf_months": [4, 5, 6, 7, 8, 9, 10]},
+    {"centre": [-12.56, -6.93, 3.64], "radius": 2.4, "leaf_months": [4, 5, 6, 7, 8, 9, 10]},
+    {"centre": [-11.68, 22.54, 3.26], "radius": 2.16, "leaf_months": [4, 5, 6, 7, 8, 9, 10]},
+    {"centre": [24.74, -9.64, 4.36], "radius": 2.85, "leaf_months": [4, 5, 6, 7, 8, 9, 10]}
+  ]
+}

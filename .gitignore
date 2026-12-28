@@ -1,0 +1,13 @@
+__pycache__/
+*results/
+*to share/
+*.before.json
+*study.pdf
+.private-words
+.DS_Store
+*pictures/
+*drawings/
+* facts.json
+.look-*
+* review/
+!examples/corner-house study.pdf

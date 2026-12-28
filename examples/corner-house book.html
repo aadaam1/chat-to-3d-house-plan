@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<!-- The look
+     Type: one family, Avenir Next, in two weights. On other computers Segoe UI or the system face steps in.
+     Colour: the dark green of the roof, a grey-blue sky, paper white, and the yellow-green of the meadow, used rarely.
+     Grid: 16 mm margins and one line for titles.
+     To remember: the house has one corner cut at 45 degrees, so every main picture has the same one. -->
+<meta charset="utf-8">
+<title>Corner House, a concept book</title>
+<style>
+@page { size: 420mm 297mm; margin: 0 }
+* { box-sizing: border-box }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact; --ink: #17332f; --soft: #48605b; --sky: #d7e0e2; --paper: #fafbf9; --meadow: #c5d072; --cut: 46mm }
+body { margin: 0; font: 4.2mm/1.55 "Avenir Next", "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; color: var(--ink) }
+.sheet { position: relative; width: 420mm; height: 297mm; overflow: hidden; break-after: page; background: var(--paper) }
+.sheet:last-of-type { break-after: auto }
+h1, h2, h3, p, figure, dl, dd { margin: 0; font-weight: 500 }
+h1 { font-size: 34mm; line-height: .95; letter-spacing: -1.1mm; font-weight: 600 }
+h2 { font-size: 12.5mm; line-height: 1.08; letter-spacing: -.3mm; font-weight: 600; text-wrap: balance }
+h3 { font-size: 4.6mm; line-height: 1.3; font-weight: 600; margin-bottom: 1.4mm }
+p + h3 { margin-top: 6mm } p + p { margin-top: 3mm }
+.at { position: absolute }
+.cut { position: absolute; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%) }
+.cut img, .pic img { width: 100%; height: 100%; object-fit: cover; display: block }
+.pic { position: absolute; overflow: hidden }
+table .l { text-align: left }
+.open td { padding: 4.6mm 7mm 4.6mm 0; border-color: #fafbf944 }
+.no { position: absolute; right: 16mm; bottom: 12mm; font-size: 4.2mm; font-weight: 600 }
+.dark { background: var(--ink); color: var(--paper) } .sky { background: var(--sky) }
+.soft { color: var(--soft) } .dark .soft { color: #b9cbc5 }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+td, th { padding: 2.1mm 0; border-top: .25mm solid #17332f55; text-align: right; font-weight: 500; vertical-align: top }
+th { border-top: 0; color: var(--soft); font-size: 3.5mm; vertical-align: bottom }
+td:first-child, th:first-child { text-align: left }
+dl { display: grid; gap: 7mm 12mm } dt { color: var(--soft); font-size: 3.7mm } dd { font-size: 8mm; line-height: 1.2; font-weight: 600 }
+.chart { position: absolute; left: 16mm; right: 150mm; bottom: 44mm; height: 150mm; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end }
+.chart div { text-align: center } .chart b { font-weight: 500; font-size: 3.8mm; display: block; margin-top: 2mm }
+.chart span { display: flex; gap: .8mm; justify-content: center; align-items: end; height: 142mm; border-bottom: .3mm solid var(--ink) }
+.chart i { width: 8mm; font-style: normal; height: calc(var(--v, 0) * .165mm) } .chart em { display: block; font-size: 2.7mm; line-height: 1; font-style: normal; font-weight: 600; margin: -4mm -2mm 0; text-align: center } .made { background: #c5d072 } .need { background: #17332f }
+.key i { display: inline-block; width: 4mm; height: 4mm; margin-right: 2mm; vertical-align: -.6mm } .key span { margin-right: 9mm }
+@media screen { body { background: #9aa8a5 } .sheet { margin: 6mm auto } }
+b[data-fact] { white-space: nowrap }
+</style>
+
+<section class="sheet dark">
+  <figure class="cut" style="inset:0; --cut:104mm" data-bleed><img src="corner-house pictures/The corner.jpg" alt="The house from its cut corner, with the terrace on the left"></figure>
+  <h1 class="at" style="left:16mm; top:14mm; color:var(--ink)" data-fact="house.name">Corner House</h1>
+  <p class="at" style="right:16mm; bottom:14mm; width:62mm; text-align:right; font-size:5.2mm; line-height:1.35">A small house that turns towards the morning</p>
+</section>
+
+<section class="sheet">
+  <figure class="cut" style="left:0; top:0; width:262mm; height:297mm; --cut:74mm" data-bleed><img src="corner-house pictures/Study.jpg" alt="The study, with a desk between two windows" style="object-position:32% 50%"></figure>
+  <div class="at" style="left:280mm; right:16mm; top:16mm">
+    <h2>One corner is cut off, and the house turns around it</h2>
+    <p style="margin-top:8mm">The plot has a tall neighbour to the east. A square corner would have looked straight at that wall. Cut at an angle, it looks past it to the south-east, where the morning sun stands.</p>
+    <p>Everything else follows. The big room lies along the south side under a rising roof. The bedrooms line up behind, out of the way.</p>
+  </div>
+  <dl class="at" style="left:280mm; right:16mm; bottom:32mm; grid-template-columns:1fr 1fr">
+    <div><dt>Heated floor</dt><dd data-fact="house.floor">108 m²</dd></div><div><dt>Rooms</dt><dd data-fact="house.rooms">6</dd></div>
+    <div><dt>Heating in a year</dt><dd data-fact="heating.year">6,473 kWh</dd></div><div><dt>On the coldest day</dt><dd data-fact="peak.heat">3.1 kW</dd></div>
+  </dl>
+  <span class="no">2</span>
+</section>
+
+<section class="sheet">
+  <div class="at" style="left:16mm; top:16mm; width:142mm">
+    <h2>Every room opens off one short hall</h2>
+    <p style="margin-top:8mm">You come in from the east, between the study and the bath. Coats and wet shoes stay there. Ahead, an open doorway leads to the big room. The bedrooms are to the right, past the bath.</p>
+    <p>It is <b data-fact="walk.front-door-to-the-kitchen">9.4 m</b> from the front door to the kitchen with the shopping, and <b data-fact="walk.bed-to-the-toilet">5.6 m</b> from the bed to the toilet at night.</p>
+  </div>
+  <div class="at" style="left:16mm; bottom:30mm; width:142mm">
+    <table><thead><tr><th>Room</th><th>Floor</th><th>Bright enough<br>without a lamp, a year</th><th>Heat on the<br>coldest day</th></tr></thead><tbody><tr><td data-fact="rooms.living.name">Living</td><td data-fact="rooms.living.area">44.4 m²</td><td data-fact="rooms.living.daylight">3,316 hours</td><td data-fact="peak.rooms.living">1,450 W</td></tr><tr><td data-fact="rooms.study.name">Study</td><td data-fact="rooms.study.area">17.8 m²</td><td data-fact="rooms.study.daylight">3,010 hours</td><td data-fact="peak.rooms.study">450 W</td></tr><tr><td data-fact="rooms.bedroom.name">Bedroom</td><td data-fact="rooms.bedroom.area">17.6 m²</td><td data-fact="rooms.bedroom.daylight">3,317 hours</td><td data-fact="peak.rooms.bedroom">520 W</td></tr><tr><td data-fact="rooms.small-bedroom.name">Small bedroom</td><td data-fact="rooms.small-bedroom.area">9.6 m²</td><td data-fact="rooms.small-bedroom.daylight">3,212 hours</td><td data-fact="peak.rooms.small-bedroom">220 W</td></tr><tr><td data-fact="rooms.hall.name">Hall</td><td data-fact="rooms.hall.area">12.4 m²</td><td data-fact="rooms.hall.daylight">344 hours</td><td data-fact="peak.rooms.hall">340 W</td></tr><tr><td data-fact="rooms.bath.name">Bath</td><td data-fact="rooms.bath.area">6.1 m²</td><td data-fact="rooms.bath.daylight">305 hours</td><td data-fact="peak.rooms.bath">130 W</td></tr></tbody></table>
+    <p class="soft" style="margin-top:4mm; font-size:3.6mm">Daylight is counted over ten hours of every day. The bath has one small window and will need a lamp.</p>
+  </div>
+  <img class="at" style="right:22mm; top:28mm" src="corner-house drawings/plan.svg" alt="Floor plan at 1:100">
+  <span class="no">3</span>
+</section>
+
+<section class="sheet dark">
+  <figure class="cut" style="left:0; top:0; width:330mm; height:226mm; --cut:52mm" data-bleed><img src="corner-house pictures/Living kitchen.jpg" alt="Kitchen and dining table"></figure>
+  <figure class="pic" style="right:16mm; bottom:16mm; width:128mm; height:86mm"><img src="corner-house pictures/Living.jpg" alt="The sofa and the stove along the brick wall"></figure>
+  <h2 class="at" style="left:16mm; top:239mm; width:120mm">Cook, eat and sit in one room</h2>
+  <p class="at" style="left:146mm; top:240mm; width:112mm">It is <b data-fact="walk.kitchen-to-the-table">0.7 m</b> on foot from the worktop to the table. The sofa keeps to the far end, with the stove against the brick wall beside it, where people sit. Next to it, wide doors open to the terrace. The ceiling rises towards the light.</p>
+  <span class="no" style="bottom:5mm">4</span>
+</section>
+
+<section class="sheet">
+  <figure class="cut" style="right:0; top:0; width:404mm; height:204mm; --cut:52mm" data-bleed><img src="corner-house pictures/Supper on the terrace.jpg" alt="Table on the terrace beside a low stone wall with lavender" style="object-position:50% 70%"></figure>
+  <h2 class="at" style="left:16mm; top:219mm; width:128mm">Supper outside, from spring to autumn</h2>
+  <p class="at" style="left:160mm; top:220mm; width:104mm">The roof reaches out over the doors and keeps the high summer sun off the glass. The low wall is a second row of seats. Lavender, table and wall are ideas for now. The terrace itself is in the plan.</p>
+  <table class="at" style="left:282mm; top:216mm; width:84mm"><thead><tr><th>Sun on the terrace on a clear day</th><th></th></tr></thead><tbody>
+    <tr><td>21 March</td><td data-fact="sun.terrace.21-march">9.6 hours</td></tr><tr><td>21 June</td><td data-fact="sun.terrace.21-june">9.5 hours</td></tr><tr><td>21 December</td><td data-fact="sun.terrace.21-december">6.0 hours</td></tr></tbody></table>
+  <span class="no">5</span>
+</section>
+
+<section class="sheet sky">
+  <figure class="pic" style="left:16mm; top:16mm; width:176mm; height:176mm"><img src="corner-house pictures/Bedroom.jpg" alt="The main bedroom"></figure>
+  <figure class="cut" style="left:200mm; top:16mm; width:204mm; height:236mm; --cut:52mm"><img src="corner-house pictures/The quiet court.jpg" alt="A bench and two trees in the angle of the house" style="object-position:22% 50%"></figure>
+  <div class="at" style="left:16mm; top:206mm; width:166mm">
+    <h2>A quiet side, for sleeping and for being alone</h2>
+    <p style="margin-top:6mm">The two wings hold a small court between them, away from the front door. The main bedroom looks out on this side and has a second window to the east. The paving, bench and trees are a sketch.</p>
+  </div>
+  <span class="no">6</span>
+</section>
+
+<section class="sheet">
+  <div class="at" style="left:16mm; top:16mm; width:180mm">
+    <h2>Cool in summer, if you open the windows</h2>
+    <p style="margin-top:8mm; max-width:150mm">The living room is the warmest. In a normal summer it passes <span data-fact="summer.limit">26°C</span> for only <b data-fact="summer.design">5 hours</b>, as long as the windows are opened whenever it is cooler outside. Leave them shut and that becomes <b data-fact="summer.design-windows-stay-shut">906 hours</b>.</p>
+    <p style="max-width:150mm">An awning over the terrace would remove the rest. It can wait for the first summer, if the wall is made ready for it now.</p>
+  </div>
+  <div class="at" style="left:16mm; bottom:30mm; width:180mm">
+    <table><thead><tr><th>The warmest room in each case</th><th>Above <span data-fact="summer.limit">26°C</span> in a year</th><th>Warmest</th></tr></thead><tbody><tr><td>As designed</td><td data-fact="summer.design">5 hours</td><td data-fact="summer.design.peak">26.2°C</td></tr><tr><td>With an awning over the terrace</td><td data-fact="summer.design-terrace-awning">0 hours</td><td data-fact="summer.design-terrace-awning.peak">25.9°C</td></tr><tr><td>With brick in the outer walls</td><td data-fact="summer.design-brick-outer-walls">0 hours</td><td data-fact="summer.design-brick-outer-walls.peak">25.7°C</td></tr><tr><td>Without heavy materials</td><td data-fact="summer.design-no-heavy-materials">78 hours</td><td data-fact="summer.design-no-heavy-materials.peak">27.3°C</td></tr><tr><td>Windows never opened</td><td data-fact="summer.design-windows-stay-shut">906 hours</td><td data-fact="summer.design-windows-stay-shut.peak">28.1°C</td></tr><tr><td>A summer three degrees hotter</td><td data-fact="summer.hot-summer">441 hours</td><td data-fact="summer.hot-summer.peak">27.5°C</td></tr><tr><td>The hotter summer, windows never opened</td><td data-fact="summer.hot-summer-windows-stay-shut">2,061 hours</td><td data-fact="summer.hot-summer-windows-stay-shut.peak">30.9°C</td></tr></tbody></table>
+  </div>
+  <figure class="cut" style="right:0; top:0; width:204mm; height:252mm; --cut:52mm" data-bleed><img src="corner-house pictures/Garden side.jpg" alt="The garden side in the afternoon" style="object-position:30% 50%"></figure>
+  <span class="no">7</span>
+</section>
+
+<section class="sheet">
+  <h2 class="at" style="left:16mm; top:16mm; width:240mm">The roof carries most of summer. Winter comes from the grid</h2>
+  <p class="at key" style="left:16mm; top:48mm"><span><i class="made"></i>Power from the panels</span><span><i class="need"></i>Power still bought</span></p>
+  <div class="chart"><div><span><i class="made" data-bar="solar.months.jan" style="--v:235.91"><em data-fact="solar.months.jan" data-as="number">240</em></i><i class="need" data-bar="energy.months.jan" style="--v:685.05"><em data-fact="energy.months.jan" data-as="number">690</em></i></span><b>Jan</b></div><div><span><i class="made" data-bar="solar.months.feb" style="--v:305.28"><em data-fact="solar.months.feb" data-as="number">310</em></i><i class="need" data-bar="energy.months.feb" style="--v:531.25"><em data-fact="energy.months.feb" data-as="number">530</em></i></span><b>Feb</b></div><div><span><i class="made" data-bar="solar.months.mar" style="--v:530.35"><em data-fact="solar.months.mar" data-as="number">530</em></i><i class="need" data-bar="energy.months.mar" style="--v:432.8"><em data-fact="energy.months.mar" data-as="number">430</em></i></span><b>Mar</b></div><div><span><i class="made" data-bar="solar.months.apr" style="--v:632.84"><em data-fact="solar.months.apr" data-as="number">630</em></i><i class="need" data-bar="energy.months.apr" style="--v:273.4"><em data-fact="energy.months.apr" data-as="number">270</em></i></span><b>Apr</b></div><div><span><i class="made" data-bar="solar.months.may" style="--v:829.19"><em data-fact="solar.months.may" data-as="number">830</em></i><i class="need" data-bar="energy.months.may" style="--v:151.51"><em data-fact="energy.months.may" data-as="number">150</em></i></span><b>May</b></div><div><span><i class="made" data-bar="solar.months.jun" style="--v:806.4"><em data-fact="solar.months.jun" data-as="number">810</em></i><i class="need" data-bar="energy.months.jun" style="--v:125.23"><em data-fact="energy.months.jun" data-as="number">130</em></i></span><b>Jun</b></div><div><span><i class="made" data-bar="solar.months.jul" style="--v:754.48"><em data-fact="solar.months.jul" data-as="number">750</em></i><i class="need" data-bar="energy.months.jul" style="--v:136.42"><em data-fact="energy.months.jul" data-as="number">140</em></i></span><b>Jul</b></div><div><span><i class="made" data-bar="solar.months.aug" style="--v:777.98"><em data-fact="solar.months.aug" data-as="number">780</em></i><i class="need" data-bar="energy.months.aug" style="--v:153.81"><em data-fact="energy.months.aug" data-as="number">150</em></i></span><b>Aug</b></div><div><span><i class="made" data-bar="solar.months.sep" style="--v:566.9"><em data-fact="solar.months.sep" data-as="number">570</em></i><i class="need" data-bar="energy.months.sep" style="--v:181.91"><em data-fact="energy.months.sep" data-as="number">180</em></i></span><b>Sep</b></div><div><span><i class="made" data-bar="solar.months.oct" style="--v:378.14"><em data-fact="solar.months.oct" data-as="number">380</em></i><i class="need" data-bar="energy.months.oct" style="--v:270.76"><em data-fact="energy.months.oct" data-as="number">270</em></i></span><b>Oct</b></div><div><span><i class="made" data-bar="solar.months.nov" style="--v:253.28"><em data-fact="solar.months.nov" data-as="number">250</em></i><i class="need" data-bar="energy.months.nov" style="--v:443.26"><em data-fact="energy.months.nov" data-as="number">440</em></i></span><b>Nov</b></div><div><span><i class="made" data-bar="solar.months.dec" style="--v:199.17"><em data-fact="solar.months.dec" data-as="number">200</em></i><i class="need" data-bar="energy.months.dec" style="--v:638.9"><em data-fact="energy.months.dec" data-as="number">640</em></i></span><b>Dec</b></div></div>
+  <p class="at soft" style="left:16mm; bottom:17mm; width:240mm; font-size:3.6mm">Each month in kWh, matched hour by hour. The household is assumed to use <b data-fact="energy.household">3,500 kWh</b> a year besides heating and hot water.</p>
+  <div class="at" style="right:16mm; top:18mm; width:112mm">
+    <p><b data-fact="solar.kW">6.0 kW</b> of panels on the flat roof would make <b data-fact="solar.year">6,270 kWh</b> in a year, almost as much as the house uses. Only <b data-fact="energy.own">37%</b> of that need is met in the same hour. The rest is sold by day and bought back in the evening and in winter.</p>
+    <h3>How it is heated</h3>
+    <p>A heat pump gives about <b data-fact="energy.rate">3.1 kWh</b> of heat for each one it uses, so heating and hot water take <b data-fact="energy.heating">2,880 kWh</b> of electricity.</p>
+    <dl style="margin-top:12mm; grid-template-columns:1fr">
+      <div><dt>Bought in a year</dt><dd data-fact="energy.bought">4,020 kWh</dd></div>
+      <div><dt>Sent to the grid</dt><dd data-fact="solar.sold">3,910 kWh</dd></div>
+      <div><dt>Rain the roof could catch</dt><dd data-fact="rain.caught">84 m³</dd></div>
+      <div><dt>Tank that suits the garden and toilets</dt><dd data-fact="rain.tank">2 m³</dd></div>
+    </dl>
+  </div>
+  <span class="no">8</span>
+</section>
+
+<section class="sheet dark">
+  <div class="at" style="left:16mm; top:16mm; width:120mm">
+    <h2>What nobody knows yet</h2>
+    <p style="margin-top:8mm">This is an idea with sums behind it. These questions decide whether it can be built here, and for what.</p>
+    <h3 style="margin-top:12mm">What it might cost</h3>
+    <p style="font-size:8mm; line-height:1.25; font-weight:600" data-fact="cost.all">209,000 to 412,000 EUR</p>
+    <p class="soft" style="margin-top:3mm">These are invented prices for an invented country. A real book shows prices looked up for its region, with their dates.</p>
+  </div>
+  <table class="at open" style="left:160mm; top:17mm; width:244mm; font-size:5mm"><thead><tr><th style="color:#b9cbc5">Question</th><th style="text-align:left; color:#b9cbc5">Why it matters</th><th style="text-align:left; color:#b9cbc5; width:62mm">Who can answer</th></tr></thead><tbody>
+    <tr><td>May the house stand here?</td><td class="l">Distances to the boundary, height and roof shape</td><td class="l">Building office</td></tr>
+    <tr><td>What does the soil carry?</td><td class="l">The concrete floor lies straight on the ground</td><td class="l">Ground engineer</td></tr>
+    <tr><td>How is the big room spanned?</td><td class="l">The roof crosses it without a post</td><td class="l">Structural engineer</td></tr>
+    <tr><td>Does the cut corner earn its cost?</td><td class="l">Two extra joints in walls, floor and roof edge</td><td class="l">Builder, with a price</td></tr>
+    <tr><td>How large is the heating?</td><td class="l">The sum here has no margin and leaves out hot water</td><td class="l">Heating engineer</td></tr>
+    <tr><td>Will the neighbour build higher?</td><td class="l">The study and both bedrooms get their morning sun from that side</td><td class="l">You, over the fence</td></tr></tbody></table>
+  <div class="at" style="left:160mm; top:190mm; width:150mm">
+    <h3>Where the numbers come from</h3>
+    <p class="soft">Sizes are measured from the house file. Heat, summer and daylight come from a simulated year with invented weather. Power, rain and the coldest day are first sums. People, household power and hot water are assumed. The garden is a sketch.</p>
+  </div>
+  <span class="no">9</span>
+</section>
+</html>

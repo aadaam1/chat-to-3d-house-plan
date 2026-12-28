@@ -1,0 +1,270 @@
+{
+  "format": 1,
+  "region": "an invented country",
+  "currency": "EUR",
+  "tax": "included",
+  "notes": "Every price here is invented to show the sheet. Do not use them.",
+  "whole_house": {
+    "unit": "m2",
+    "covers": "published cost of a finished house per m² of heated floor, without land",
+    "low": 1800,
+    "high": 2700,
+    "sources": [
+      {
+        "name": "Invented for this example",
+        "date": "2026-12-01"
+      }
+    ],
+    "notes": ""
+  },
+  "shares": {
+    "site setup": [
+      5,
+      9
+    ],
+    "design and permits": [
+      8,
+      14
+    ],
+    "contingency": [
+      10,
+      20
+    ]
+  },
+  "items": {
+    "groundworks": {
+      "unit": "m2",
+      "covers": "per m² of footprint: digging, drainage, foundations, connections to the edge of the house",
+      "low": 140,
+      "high": 240,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "floor: concrete slab": {
+      "unit": "m2",
+      "covers": "installed, with insulation and the layer under the finish",
+      "low": 130,
+      "high": 190,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "wall: timber frame": {
+      "unit": "m2",
+      "covers": "installed, all layers with finishes on both sides, without openings",
+      "low": 210,
+      "high": 320,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "inner wall: stud wall": {
+      "unit": "m2",
+      "covers": "installed, all layers with finishes on both sides, without openings",
+      "low": 70,
+      "high": 110,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "inner wall: brick wall": {
+      "unit": "m2",
+      "covers": "installed, all layers with finishes on both sides, without openings",
+      "low": 70,
+      "high": 110,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "roof: timber roof": {
+      "unit": "m2",
+      "covers": "installed, structure, insulation, covering and gutters, measured along the slope with overhangs",
+      "low": 190,
+      "high": 290,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "windows": {
+      "unit": "m2",
+      "covers": "installed, per m² of opening",
+      "low": 480,
+      "high": 760,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "outside doors": {
+      "unit": "each",
+      "covers": "installed, with frame and lock",
+      "low": 1800,
+      "high": 3200,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "inner doors": {
+      "unit": "each",
+      "covers": "installed, with frame",
+      "low": 320,
+      "high": 650,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "floor finishes": {
+      "unit": "m2",
+      "covers": "boards or tiles, laid",
+      "low": 50,
+      "high": 110,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "electrics": {
+      "unit": "m2",
+      "covers": "per m² of heated floor: wiring, sockets, lights, board",
+      "low": 80,
+      "high": 130,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "heating": {
+      "unit": "m2",
+      "covers": "per m² of heated floor: heat source, tank, distribution",
+      "low": 110,
+      "high": 190,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "ventilation": {
+      "unit": "m2",
+      "covers": "per m² of heated floor: unit and ducts",
+      "low": 45,
+      "high": 75,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "kitchen": {
+      "unit": "each",
+      "covers": "units, worktop and appliances, fitted",
+      "low": 8000,
+      "high": 18000,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "bathroom": {
+      "unit": "each",
+      "covers": "fitted, with tiles, fittings and pipes",
+      "low": 8000,
+      "high": 15000,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "stove": {
+      "unit": "each",
+      "covers": "installed",
+      "low": 3500,
+      "high": 7000,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "terrace": {
+      "unit": "m2",
+      "covers": "laid, with base",
+      "low": 60,
+      "high": 120,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    },
+    "light tubes": {
+      "unit": "each",
+      "covers": "installed",
+      "low": 500,
+      "high": 900,
+      "sources": [
+        {
+          "name": "Invented for this example",
+          "date": "2026-12-01"
+        }
+      ],
+      "notes": ""
+    }
+  }
+}

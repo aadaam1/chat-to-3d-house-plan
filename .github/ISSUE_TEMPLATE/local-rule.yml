@@ -1,0 +1,16 @@
+name: A building rule for my place
+description: A rule that is wrong, old or missing
+labels: [rules]
+body:
+  - type: input
+    id: place
+    attributes: {label: Country and region}
+    validations: {required: true}
+  - type: textarea
+    id: rule
+    attributes: {label: What does the rule say?, description: "Size and unit, and which rooms or houses it is for."}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Official source, description: "Name, section, date and link to the text."}
+    validations: {required: true}

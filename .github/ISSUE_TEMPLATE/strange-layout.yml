@@ -1,0 +1,17 @@
+name: A strange layout
+description: A plan that passed the checks and is still odd, or a check that is wrong
+labels: [layout]
+body:
+  - type: markdown
+    attributes:
+      value: "Please use a safe copy, made with `python3 -m greenfield share house.json`. This page is public, so leave out addresses, positions and satellite pictures."
+  - type: textarea
+    id: strange
+    attributes: {label: What is strange?, description: Name the room and the piece., placeholder: "The fridge opens into the only way to the table."}
+    validations: {required: true}
+  - type: textarea
+    id: said
+    attributes: {label: What did the checks say?, description: "From `python3 -m greenfield rooms house.json --all`", render: text}
+  - type: textarea
+    id: file
+    attributes: {label: The shared house file or a picture of the plan, description: Drag it in here.}

@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "country": "",
+  "region": "",
+  "units": "metric",
+  "skipped": false,
+  "based_on": "europe",
+  "plot": {
+    "outline": [
+      [
+        -8.0,
+        -12.5
+      ],
+      [
+        20.0,
+        -12.5
+      ],
+      [
+        20.0,
+        27.5
+      ],
+      [
+        -8.0,
+        27.5
+      ]
+    ]
+  },
+  "rules": {
+    "ceiling_living": {
+      "value": 2.5,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "Known national minimums run from none in England and Wales to 2.70 m in Italy and Portugal.",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "ceiling_attic": {
+      "value": 2.2,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "ceiling_other": {
+      "value": 2.1,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "slope_share": {
+      "value": 50,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "slope_ignore": {
+      "value": 1.5,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "room_area": {
+      "value": 8,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "window_share": {
+      "value": 12.5,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "entrance_door": {
+      "value": 0.8,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "stair_width": {
+      "value": 0.8,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "stair_rise": {
+      "value": 0.19,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    },
+    "stair_going": {
+      "value": 0.23,
+      "kind": "rule of thumb",
+      "section": "",
+      "notes": "",
+      "source": {
+        "name": "Greenfield's own starting point, near the middle of the national rules it knows",
+        "url": "",
+        "date": ""
+      },
+      "checked": "2026-12-25",
+      "from_set": "europe"
+    }
+  }
+}

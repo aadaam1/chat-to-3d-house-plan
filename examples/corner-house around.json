@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "picture": "corner-house from above.png",
+  "north": 0,
+  "date": "2025-06-12",
+  "scale": {"from": [60, 1054], "to": [393, 1054], "metres": 20, "what": "the scale bar"},
+  "known": null,
+  "house": {"at": [705, 560], "point": [2.5, 6]},
+  "plot": [[418, 284], [857, 124], [1084, 750], [646, 909]],
+  "buildings": [
+    {"id": "East house", "corners": [[981, 423], [1117, 360], [1208, 555], [1071, 618]], "storeys": 2, "roof": "gable", "shadow": [[1049, 390], [981, 345]]},
+    {"id": "Barn", "corners": [[693, 951], [998, 865], [1035, 994], [730, 1079]], "roof": "gable", "shadow": [[712, 1016], [657, 978]]},
+    {"id": "Flats", "corners": [[164, 558], [347, 480], [471, 772], [288, 849]], "storeys": 3, "shadow": [[164, 558], [86, 505]]},
+    {"id": "Garage", "corners": [[923, 239], [984, 212], [1028, 311], [967, 338]], "storeys": 1, "shadow": [[923, 239], [901, 224]]}
+  ],
+  "trees": [
+    {"id": "Ash on the plot", "at": [629, 767], "across": 78, "height": 6.4},
+    {"id": "Ash by the flats", "at": [543, 848], "across": 80},
+    {"id": "Maple by the road", "at": [389, 382], "across": 72},
+    {"id": "Maple to the east", "at": [1142, 678], "across": 95}
+  ],
+  "written": ["East house", "Barn", "Flats", "Garage", [-6.04, -4.12, 3.86, 2.34], [-12.56, -6.93, 3.64, 2.4], [-11.68, 22.54, 3.26, 2.16], [24.74, -9.64, 4.36, 2.85]]
+}
