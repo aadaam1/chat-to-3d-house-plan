@@ -105,7 +105,8 @@ class Paper:
                 self.area(points, ground or 'none', stroke, width, more, holes)
             lines = hatch([self.at(p) for p in points], [[self.at(p) for p in h] for h in holes], fill)
             if lines:
-                self.out.append(f'<path d="{lines}" fill="none" stroke="{line}" stroke-width="{thin}" stroke-linejoin="round"{f""" opacity="{fade}\"""" if fade < 1 else ""}/>')
+                faded = f' opacity="{fade}"' if fade < 1 else ''
+                self.out.append(f'<path d="{lines}" fill="none" stroke="{line}" stroke-width="{thin}" stroke-linejoin="round"{faded}/>')
             return
         self.out.append(f'<path d="{self.path([points, *holes])}" fill="{fill}" fill-rule="evenodd" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round" {more}/>')
 
