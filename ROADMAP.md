@@ -5,7 +5,7 @@ Known gaps, most useful first. Each was found by using the library on real and b
 ## Soon
 
 - Try the weather download and the price search in several countries, and note where they fail.
-- Test on Windows and Linux. So far it has run on a Mac.
+- Try the editor by hand on Windows and Linux. The tests pass there on every push, but nobody has sat in front of it yet.
 - US paper sizes, scales and °F for the PDF.
 - Things around the house as part of the house file: carport, paths, a pond, fences. The sketch can draw them, but light and distances do not count them. Neighbours and trees already count.
 - Costs in stages: what must be built now and what can wait.

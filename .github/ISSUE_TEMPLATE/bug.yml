@@ -1,18 +1,27 @@
-name: Something broke
-description: A command stopped, a drawing is wrong, or a page looks bad
-labels: [bug]
+name: "Something broke"
+description: "A command stopped, a drawing is wrong, or a page looks bad"
+labels: ["bug"]
 body:
   - type: textarea
     id: what
-    attributes: {label: What did you do and what happened?, description: "The command and everything it said. Leave out names of folders that hold your own name."}
-    validations: {required: true}
+    attributes:
+      label: "What did you do and what happened?"
+      description: "The command and everything it said. Leave out names of folders that hold your own name."
+    validations:
+      required: true
   - type: textarea
     id: expected
-    attributes: {label: What did you expect?}
+    attributes:
+      label: "What did you expect?"
   - type: input
     id: where
-    attributes: {label: System and Python, placeholder: "Windows 11, Python 3.12"}
-    validations: {required: true}
+    attributes:
+      label: "System and Python"
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
   - type: input
     id: who
-    attributes: {label: Used by hand or through an assistant?, placeholder: "By hand, or the assistant's name"}
+    attributes:
+      label: "Used by hand or through an assistant?"
+      placeholder: "By hand, or the assistant's name"
