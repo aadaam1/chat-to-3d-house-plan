@@ -9,6 +9,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
+import houseplan  # noqa: F401  Before numpy, see there.
 import numpy as np
 
 from houseplan.__main__ import main

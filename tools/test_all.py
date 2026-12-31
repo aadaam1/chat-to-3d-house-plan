@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(name):
     began = time.monotonic()
-    done = subprocess.run([sys.executable, '-m', 'unittest', name], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace', env=os.environ | {'PYTHONIOENCODING': 'utf-8'})
+    done = subprocess.run([sys.executable, '-X', 'faulthandler', '-m', 'unittest', name], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace', env=os.environ | {'PYTHONIOENCODING': 'utf-8'})
     return name, done, time.monotonic() - began
 
 
@@ -34,7 +34,7 @@ def main():
             print(f'{"ok  " if not done.returncode else "FAIL"} {name} {took:.0f} s', flush=True)
             if done.returncode:
                 wrong.append(name)
-                print(done.stderr[-6000:], flush=True)
+                print(done.stderr[-6000:] if said else f'It stopped with code {done.returncode} before the end\n{done.stderr[:6000]}', flush=True)
     print(f'{count} tests, {skipped} skipped, {len(wrong)} groups with mistakes')
     return bool(wrong) or not count
 
