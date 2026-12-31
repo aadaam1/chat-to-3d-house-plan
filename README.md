@@ -4,7 +4,7 @@
 
 ![The demo house turns while its roof lifts off and the walls are cut down to the window sills](docs/cut-away.gif)
 
-Chat to 3D House Plan is a free library that an AI assistant such as Claude or ChatGPT can use to design a house with you. You can also use it by hand, in your browser. One file describes the house, and everything else is made from it, so the plan, the 3D model and the numbers always show the same house.
+Chat to 3D House Plan is a free library that an AI assistant such as Claude or ChatGPT can use to design a house with you. You can also use it by hand, in your browser. One file describes the house, and everything else is made from it, so the plan, the 3D model and the numbers always show the same house. The house can be a new idea, or [one that stands already, scanned with your phone](#scan-a-house-that-stands-already).
 
 It is for ideas and comparison, before you pay anyone. It does not replace an architect, an engineer or an energy assessor.
 
@@ -32,7 +32,7 @@ If your assistant cannot fetch the repository, [download it as a ZIP](https://gi
 - **A 3D model** you can turn, cut open and stand inside, with the sun of any month and hour
 - **A checklist for the plot**, before anything is drawn: what may be built, how houses look there, slope, limits, energy rules, heating, connections and builders nearby
 - **Your surroundings**, traced from a satellite picture, with the sun your neighbours take
-- **A house that stands already**, measured from a walk through it with an iPhone or iPad that has LiDAR
+- **[A plan of a house that stands already](#scan-a-house-that-stands-already)**, with its stairs, measured from a walk through it with an iPhone or iPad that has LiDAR
 - **A check of every room**: space to cook, to pull out a chair, to get out of the bath, to walk past the bed
 - **A simulated year**: which rooms are dark, how each fares by the European daylight standard, which get too hot, what insulation or brick would change
 - **Local rules beside your sizes**, if you say where the plot is
@@ -98,9 +98,13 @@ You get a large plan, a picture of every room, and a plain list of what stands b
 
 ![A page of the study about the living room, with two pictures, the room cut out of the plan and what works in it](docs/rooms.jpg)
 
-## Does the house stand already?
+## Scan a house that stands already
 
-Walk through it with an iPhone Pro or iPad Pro and the free app [Stray Scanner](https://apps.apple.com/us/app/stray-scanner/id1557051662). [How to record](skills/house-scan/references/recording.md) takes two minutes to read and decides how good the plan gets.
+![An invented house appears as points while a phone walks through it. The path is put right, the two floors slide into one house, walls and stairs are measured, and the 3D model takes their place](docs/scan.gif)
+
+You want to change a house, and nobody has a plan of it. **Walk through it with your phone, and you get one**: rooms, heights, windows, doors and stairs, in the same house file as everything else here. Move a wall in the editor, look at it in 3D, simulate its year.
+
+You need an iPhone Pro or iPad Pro with LiDAR and the free app [Stray Scanner](https://apps.apple.com/us/app/stray-scanner/id1557051662). [How to record](skills/house-scan/references/recording.md) takes two minutes to read and decides how good the plan gets. Then ask your assistant to measure the recordings, or start by hand:
 
 ```sh
 pip install opencv-python-headless scipy
@@ -108,9 +112,12 @@ python3 -m houseplan scan cottage.json --template "folder with the recordings"
 python3 -m houseplan scan cottage.json
 ```
 
-A phone loses its way a little with every step, so a wall that is seen twice lands in two places. The library finds the places you passed more than once, bends the path until they agree, and joins the floors through the stairs. When no picture shows the same place twice, it compares the shape of the walls instead. It finds the stairs you walked and counts their steps. Your AI then looks at the pictures and says roughly what is a wall and what is a cupboard. The code measures each one, and `--house` writes the house file.
+1. **The path is put right.** A phone loses its way a little with every step, so a wall that is seen twice lands in two places. The library finds the places you passed more than once and bends the path until they agree. In the invented house above they lay 17 cm apart, and 0.7 cm afterwards.
+2. **Floors and recordings become one house.** Pictures of the same place join them. If there are none, the shape of the walls and floors decides. When that is not sure, it stops and says so.
+3. **Stairs are found and their steps counted**, where you walked from one floor to the next.
+4. **Your assistant draws the rooms roughly, and the code measures them.** It looks at the pictures and tells a wall from a cupboard. `--measure` puts the rooms on what was seen, and `--house` writes the house file. Every size says how it is known, and sides that nobody saw are named.
 
-It is good enough to plan a redesign. Check a few sizes with a laser, and never order a kitchen from it. The recordings show the inside of your home. They stay on your computer.
+It is good enough to plan a redesign. Check a few sizes with a laser, and never order a kitchen from it. The library keeps the recordings on your computer. They show the inside of your home, and an online assistant receives the pictures it looks at.
 
 ## What stands around it
 
@@ -139,6 +146,7 @@ On the invented picture above, the four estimates came within 0.2 m of the true 
 | `plot-checklist` | Finds out what matters about the plot before anything is drawn, and whom to ask |
 | `house-layout` | Designs and improves floor plans |
 | `house-review` | Lives in the plan for ten minutes and says what is strange |
+| `house-scan` | Turns phone recordings of a house that stands already into a measured plan |
 | `house-surroundings` | Reads satellite pictures and photos of the neighbourhood |
 | `house-3d` | Draws the terrace, garden and details by hand, and takes the pictures |
 | `house-book` | Designs a printed book for your house, with every number checked |
@@ -307,7 +315,7 @@ The weather file comes with [EnergyPlus](https://github.com/NREL/EnergyPlus/tree
 
 The built-in materials and ready-made walls are typical values, not a maker's. Room checks come from common design practice and were not tested against any standard. Costs are as good as the prices you put in.
 
-Scans were tested on an invented house, where every size is known: walls came out within 1 cm, doors and windows within 3 cm and stairs within 5 cm. A real phone adds errors that this does not show, so only a laser tells you how true your own plan is.
+Scans were tested on an invented house, where every size is known: walls came out within 1 cm, doors and windows within 3 cm and stairs within 5 cm. On one real house, floors joined by their shape lay up to 8 cm from a version joined by hand. A real phone adds errors that this does not show, so only a laser tells you how true your own plan is.
 
 ## Known limits
 
