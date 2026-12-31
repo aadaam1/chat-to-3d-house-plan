@@ -283,7 +283,9 @@ def join(recordings, groups, workers, say=print, meet=()):
         best = good[g]
         for k in groups[g]:
             recordings[k].T = best['T'] @ recordings[k].T
-        say(f'  {names(groups[g])} joined to {names(base)} by shape: {best["face"].sum():.0f} m² of surface that both saw lies {best["off"] * 100:.1f} cm apart. Without a quarter of it, the place moves by {"less than 1" if best["doubt"] < .01 else 'up to ' + str(round(best["doubt"] * 100))} cm{", and its walls were laid parallel" if "turned" in best else ""}. Check on the plans that the outside walls lie over each other')
+        moves = 'less than 1' if best['doubt'] < .01 else f'up to {best["doubt"] * 100:.0f}'
+        laid = ', and its walls were laid parallel' if 'turned' in best else ''
+        say(f'  {names(groups[g])} joined to {names(base)} by shape: {best["face"].sum():.0f} m² of surface that both saw lies {best["off"] * 100:.1f} cm apart. Without a quarter of it, the place moves by {moves} cm{laid}. Check on the plans that the outside walls lie over each other')
         told.append(dict(joined=[recordings[k].name for k in groups[g]], to=[recordings[k].name for k in base], fits=round(float(best['face'].sum()), 1), in_the_air=round(best['air'], 1), apart=round(best['off'] * 100, 1), doubt=round(best['doubt'] * 100, 1), turned=round(best.get('turned', 0), 2)))
         left.remove(g)
         base += groups[g]
