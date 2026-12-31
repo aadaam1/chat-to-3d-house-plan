@@ -16,6 +16,7 @@ If someone asks you to design, sketch or check a house, clone this repository an
 - [house-layout](skills/house-layout/SKILL.md): design and improve a floor plan
 - [house-review](skills/house-review/SKILL.md): find what is strange in a plan, always before showing it
 - [house-surroundings](skills/house-surroundings/SKILL.md): neighbours and trees from satellite pictures and photos
+- [house-scan](skills/house-scan/SKILL.md): measured plans of a house that stands already, from a phone with LiDAR
 - [house-3d](skills/house-3d/SKILL.md): garden, terrace and good pictures
 - [house-book](skills/house-book/SKILL.md): a hand-made printed book
 - [local-rules](skills/local-rules/SKILL.md): building rules for a place, with sources

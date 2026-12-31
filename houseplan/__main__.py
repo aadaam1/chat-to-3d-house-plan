@@ -35,6 +35,7 @@ from .pages import browser, fill, inspect, look, photograph, pictures, printed
 from .report import FILES, write
 from .review import plans, prompts, things
 from .rooms import advice, study
+from .scan_steps import scan
 from .share import clean, names
 from .standards import SETS, find, money
 from .systems import FUELS, RAIN, SOLAR, WARMTH, people, read_systems, systems_file
@@ -473,7 +474,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest='command', required=True)
     for name, text in (('new', 'write a first house file'), ('edit', 'change the layout in your browser'), ('review', 'pictures and plain facts for judging a plan with fresh eyes'), ('check', 'check the house file and measure it'),
                        ('rooms', 'how each room works, and the ways through the house'), ('furnish', 'put furniture into empty rooms'), ('cost', 'estimate the cost from your own price file'), ('place', 'the plot, local building rules and weather'), ('checklist', 'what is worth knowing about the plot before drawing, and what is still open'),
-                       ('around', 'neighbours and trees from a traced satellite picture, and the sun they take'),
+                       ('around', 'neighbours and trees from a traced satellite picture, and the sun they take'), ('scan', 'a house that stands already, from recordings of a phone with LiDAR'),
                        ('run', 'simulate a year'), ('status', 'say whether results still match the house'), ('draw', 'save drawings as SVG, plans for CAD, the house for BIM and 3D programs, and lists of windows, rooms and areas'),
                        ('view', 'make a 3D page to open or share'), ('book', 'make the study as a PDF'), ('systems', 'who lives there, heating, panels, rain and energy prices'), ('facts', 'write every number to one file, for pages made by hand'),
                        ('pictures', 'save the 3D views as pictures'), ('share', 'make a copy without the exact place and notes')):
@@ -512,6 +513,12 @@ def main(argv=None):
         if name == 'around':
             s.add_argument('--template', action='store_true', help='write an empty file to trace into')
             s.add_argument('--check', action='store_true', help='only show the result. Changes nothing in the house file')
+        if name == 'scan':
+            s.add_argument('--template', type=Path, metavar='FOLDER', help='write a scan file for the recordings in this folder')
+            s.add_argument('--check', action='store_true', help='only say how good the recordings are')
+            s.add_argument('--measure', action='store_true', help='put the rooms in the scan file on what was measured')
+            s.add_argument('--house', dest='write', action='store_true', help='measure, and write the house file')
+            s.add_argument('--fresh', action='store_true', help='replace a house file that is there already. A copy is kept')
         if name == 'checklist':
             s.add_argument('--template', action='store_true', help='write the file for the answers')
             s.add_argument('--all', action='store_true', help='show the later questions in full as well')
@@ -566,6 +573,9 @@ def main(argv=None):
             return 0
         if args.command == 'checklist':
             checklist(args)
+            return 0
+        if args.command == 'scan':
+            scan(args)
             return 0
         folder = getattr(args, 'results', None) or args.house.parent / f'{args.house.stem} results'
         house = load(args.house)

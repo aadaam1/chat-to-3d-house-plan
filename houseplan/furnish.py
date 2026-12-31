@@ -7,7 +7,7 @@ import copy
 
 import numpy as np
 
-from .furniture import HANGS, KINDS
+from .furniture import HANGS, KINDS, stairwell
 from .house import HouseError, inside
 from .rooms import use, within
 
@@ -30,8 +30,9 @@ class Room:
         self.house, self.r, self.names, self.i = house, r, names, i
         self.outline = np.array(r['outline'], float)
         self.z, self.added = r['floor'], []
+        well = stairwell(house, r['floor'])
         self.taken = [box(np.array(b['min'][:2], float), np.array(b['max'][:2], float)) for b in house.boxes
-                      if b['kind'] not in ('rug',) and r['floor'] - .5 < b['min'][2] < r['floor'] + 2 or b['kind'] == 'stairs' and abs(b['max'][2] - r['floor']) < .4]
+                      if b['kind'] not in ('rug',) and r['floor'] - .5 < b['min'][2] < r['floor'] + 2 or any(b is q for q in well)]
         self.kept, self.glass, self.doors, self.ways = [], [], [], []
         for o in house.openings:
             if i not in o.sides:

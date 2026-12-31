@@ -32,7 +32,7 @@ WALL = {'id': REQUIRED, 'from': REQUIRED, 'to': REQUIRED, 'thickness': REQUIRED,
 OPENING = dict(id=REQUIRED, kind='window', at=None, width=None, sill=0, head=None, outline=None,
                glazing='clear', panes=1, mullions=None, mullion=.132, frame=.09, frame_depth=.078, material='wood', opens=None)
 SURFACE = dict(id=REQUIRED, points=REQUIRED, material='wood', roof=False)
-BOX = dict(id=REQUIRED, min=REQUIRED, max=REQUIRED, material='wood', kind=None, faces=None, hinge=None, sink=None)
+BOX = dict(id=REQUIRED, min=REQUIRED, max=REQUIRED, material='wood', kind=None, faces=None, hinge=None, sink=None, steps=None)
 # A building nearby. Its height is to the top, and with eaves given it has a pitched roof along its longer side.
 NEIGHBOUR = dict(id=REQUIRED, outline=REQUIRED, height=REQUIRED, eaves=None, base=None, low=None, high=None, how='')
 TREE = dict(centre=REQUIRED, radius=REQUIRED, leaf_months=[], in_leaf=.15, bare=.75)
@@ -367,6 +367,8 @@ class House:
                 raise HouseError(f'box {b["id"]}: hinge is left or right, as seen from in front, and only a fridge has one')
             if b['sink'] not in (None, 'left', 'right') or b['sink'] and b['kind'] != 'kitchen':
                 raise HouseError(f'box {b["id"]}: sink is left or right, as seen from in front, and only a kitchen has one')
+            if b['steps'] is not None and (b['kind'] != 'stairs' or not isinstance(b['steps'], int) or isinstance(b['steps'], bool) or not 2 <= b['steps'] <= 60):
+                raise HouseError(f'box {b["id"]}: steps is how many times stairs go up, 2 or more, and only stairs have it')
         for n in self.neighbours:
             where = f'neighbour {n["id"]}'
             n['outline'] = [tuple(numbers(p, 2, where)) for p in n['outline']]

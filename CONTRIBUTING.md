@@ -21,17 +21,18 @@ Thank you for looking in here. This project gets better mostly by meeting real h
 ```sh
 git clone https://github.com/aadaam1/chat-to-3d-house-plan
 cd chat-to-3d-house-plan
-pip install numpy            # pyradiance as well, for the simulated year
+pip install numpy            # pyradiance as well, for the simulated year, and opencv-python-headless scipy for scans
 python3 tools/test_all.py
 ```
 
-Tests that need Radiance or a browser are skipped when it is missing. One part at a time is quicker: `python3 tools/test_all.py around`.
+Tests that need Radiance, OpenCV or a browser are skipped when it is missing. One part at a time is quicker: `python3 tools/test_all.py around`.
 
 | Where | What |
 |---|---|
 | `houseplan/house.py` | Reads the house file and works out the geometry |
 | `houseplan/rooms.py`, `walk.py` | Room checks and walking paths |
 | `houseplan/review.py`, `around.py` | Facts for a fresh look, and neighbours from a picture |
+| `houseplan/recording.py`, `path.py`, `shape.py`, `scan*.py` | From recordings of a phone to measured rooms |
 | `houseplan/drawing.py`, `book.py` | Plans, sides, sections and the PDF study |
 | `houseplan/model.py`, `web/` | The 3D model, the viewer and the editor |
 | `houseplan/light.py`, `heat.py`, `fabric.py` | The simulated year |
@@ -54,7 +55,7 @@ If you change a file named in `PHYSICS` in `houseplan/__main__.py`, earlier resu
 ### Before you send it
 
 1. The tests pass.
-2. `python3 tools/check_private.py` finds nothing. Examples hold invented houses, places and climates only. Never put a real address, position, plot or satellite picture into an issue, a test or an example.
+2. `python3 tools/check_private.py` finds nothing. Examples hold invented houses, places and climates only. Never put a real address, position, plot, satellite picture or scan of a home into an issue, a test or an example.
 3. The pull request says what changes for the person using it.
 
 Small is good. For something large, open an issue first, so that nobody works for nothing.

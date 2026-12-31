@@ -6,7 +6,7 @@ from collections import namedtuple
 import numpy as np
 
 from .fabric import OUTSIDE, construction
-from .furniture import blocks, front, outward, solid
+from .furniture import blocks, front, outward, solid, stairwell
 from .house import chord, inside, polygon_area
 from .scene import faces, rotation, outside
 from .weather import sun_path
@@ -207,9 +207,13 @@ def shapes(house):
             z = points[0][2]
             points = points if (polygon_area([p[:2] for p in points]) > 0) == (f.kind == 'floor') else points[::-1]
             pieces = [points]
-            for b in house.boxes:
-                if b['kind'] == 'stairs' and (abs(b['max'][2] - z) < .1 if f.kind == 'floor' else b['min'][2] < z - 1 and z < b['max'][2] + .1):
-                    pieces = [q for p in pieces for q in minus(p, (*b['min'][:2], *b['max'][:2]))]
+            if f.kind == 'floor':
+                through = stairwell(house, z, .1)
+            else:
+                above = {r['floor'] for r in house.rooms if -.05 < r['floor'] - z < .8}
+                through = [b for b in house.boxes if b['kind'] == 'stairs' and b['min'][2] < z - 1 and z < b['max'][2] + .1 or any(b is q for v in above for q in stairwell(house, v, .1))]
+            for b in through:
+                pieces = [q for p in pieces for q in minus(p, (*b['min'][:2], *b['max'][:2]))]
             for p in pieces:
                 yield Shape(f.kind, f.owner, c, p)
             continue
@@ -338,9 +342,10 @@ def name_point(house, r):
         n = max(2, int(np.linalg.norm(b - a) / .1))
         for q in a + (b - a) * np.linspace(0, 1, n)[:, None]:
             room = np.minimum(room, np.hypot((x - q[0]) * .45, y - q[1]))
+    well = stairwell(house, r['floor'])
     for b in house.boxes:
-        (x0, y0, z0), (x1, y1, z1) = b['min'], b['max']
-        if b['kind'] != 'rug' and r['floor'] - .1 <= z0 < r['floor'] + 1.2 or b['kind'] == 'stairs' and abs(z1 - r['floor']) < .4:
+        (x0, y0, z0), (x1, y1, _) = b['min'], b['max']
+        if b['kind'] != 'rug' and r['floor'] - .1 <= z0 < r['floor'] + 1.2 or any(b is q for q in well):
             gap = np.hypot(np.maximum(0, np.maximum(x0 - x, x - x1)) * .45, np.maximum(0, np.maximum(y0 - y, y - y1)))
             room = np.minimum(room, gap + .02)
     for o in house.openings:

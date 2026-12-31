@@ -9,6 +9,7 @@ dependencies = ["numpy"]
 
 [project.optional-dependencies]
 light = ["pyradiance"]
+scan = ["opencv-python-headless", "scipy"]
 
 [project.scripts]
 houseplan = "houseplan.__main__:main"

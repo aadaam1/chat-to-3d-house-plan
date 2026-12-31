@@ -11,3 +11,6 @@ __pycache__/
 .look-*
 * review/
 !examples/corner-house study.pdf
+* scan/
+* scan.json
+* cellar.json

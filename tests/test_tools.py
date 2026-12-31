@@ -20,7 +20,7 @@ import numpy as np
 
 from houseplan import __main__ as cli
 from houseplan import book, cost, drawing, edit, export, fabric, local, model, page, rooms, units
-from houseplan.furniture import KINDS, blocks
+from houseplan.furniture import KINDS, OAK, blocks, stairwell
 from houseplan.house import House, HouseError, load, polygon_area
 from houseplan.standards import RULES, SETS, find, money
 from houseplan.walk import Floor, walk
@@ -503,6 +503,35 @@ class Place(unittest.TestCase):
         self.assertEqual(self.rows(house, top=30)['top']['mark'], 'good')
         self.assertEqual(self.rows(house, top=2)['top']['mark'], 'poor')
         self.assertEqual(self.rows(house, boundary=2)['boundary']['mark'], 'note')
+
+    def test_stairs_whose_steps_were_counted(self):
+        house = starter('two storeys')[1]
+        data = json.loads(json.dumps(house.data))
+        b = next(b for b in data['boxes'] if b.get('kind') == 'stairs')
+        up, run = b['max'][2] - b['min'][2], max(b['max'][i] - b['min'][i] for i in (0, 1))
+        b['steps'] = 12
+        house = House(json.loads(json.dumps(data)))
+        got = self.rows(house, stair_rise=.19, stair_going=.23)
+        self.assertIn('12 steps', got['stair_rise']['where'])
+        self.assertEqual([self.rows(house, **{k: v})[k]['mark'] for k, v in (('stair_rise', up / 12 + .005), ('stair_rise', up / 12 - .005), ('stair_going', run / 11 - .005), ('stair_going', run / 11 + .005))], ['good', 'poor', 'good', 'poor'])
+        # The last one is the floor above, so eleven are drawn.
+        tops = {round(q[1][2], 3) for q in blocks(house, next(b for b in house.boxes if b['kind'] == 'stairs')) if q[2] == OAK}
+        self.assertEqual(len(tops), 11)
+        for bad in (1, 2.5, True):
+            with self.assertRaises(HouseError):
+                House(json.loads(json.dumps(data | dict(boxes=[b | dict(steps=bad)]))))
+
+    def test_the_floor_is_open_above_a_stair_that_turns(self):
+        """Two flights with a landing between them: the floor above is open over all three, and a shelf below it changes nothing."""
+        square = lambda f: dict(id=f'Room {f:g}', outline=[[0, 0], [5, 0], [5, 4], [0, 4]], height=2.5, floor=f)
+        flights = [dict(id='Up', kind='stairs', faces='south', steps=7, min=[0, 1, 0], max=[.9, 2.6, 1.4]), dict(id='Landing', min=[0, 2.6, 1.3], max=[2, 3.6, 1.4]), dict(id='On', kind='stairs', faces='north', steps=7, min=[1.1, 1, 1.4], max=[2, 2.6, 2.8])]
+        house = House(dict(format=2, name='Turn', site=dict(latitude=50, longitude=10), rooms=[square(0), square(2.8)], boxes=[*flights, dict(id='Shelf', min=[4, 0, 2.5], max=[5, .4, 2.55])],
+                           walls=[{'id': f'W{i}', 'from': a, 'to': b, 'thickness': .2, 'top': 5.4} for i, (a, b) in enumerate((([0, -.1], [5, -.1]), ([5.1, 0], [5.1, 4]), ([5, 4.1], [0, 4.1]), ([-.1, 4], [-.1, 0])))],
+                           surfaces=[dict(id='Roof', roof=True, points=[[-1, -1, 5.4], [6, -1, 5.4], [6, 5, 5.4], [-1, 5, 5.4]])]))
+        self.assertEqual({b['id'] for b in stairwell(house, 2.8)}, {'Up', 'Landing', 'On'})
+        self.assertEqual(stairwell(house, 0), [])
+        area = sum(abs(polygon_area([p[:2] for p in s.points])) for s in model.shapes(house) if s.kind == 'floor' and abs(s.points[0][2] - 2.8) < .01)
+        self.assertAlmostEqual(area, 20 - 2 * .9 * 1.6 - 2, delta=.01)
 
     def test_a_slope_counts_where_one_can_stand(self):
         """A room 4 m wide under a roof from 1 m to 3 m: half of it is above 2 m."""

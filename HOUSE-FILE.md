@@ -83,7 +83,7 @@ A box with a `kind` is drawn as that piece in the plan and in 3D, and the room c
 | Washing | `bath`, `shower`, `toilet`, `basin`, `washer`, `tank` |
 | Halls | `coats`, `bench`, `stairs` |
 
-A bed 1.3 m wide or more sleeps two. Stairs begin at the side they face, rise away from it and open the floor above.
+A bed 1.3 m wide or more sleeps two. Stairs begin at the side they face, rise away from it and open the floor above. `steps` says how many times they go up, when it was counted: the last one is the floor or landing they reach. For a stair that turns, give each flight its own box, and the landing a plain box no thicker than 0.3 m that touches both. The floor above then stays open over all of them.
 
 A `fridge` can have `hinge`, `left` or `right`, and a `kitchen` can have `sink`, `left` or `right`, both as seen by someone standing in front. Without them the fridge opens away from the worktop, and the sink takes the end by a window, so that the hob has a wall behind it.
 
@@ -205,6 +205,21 @@ The built-in values are typical, not a maker's. Replace them once you know your 
 | `buildings` | `id`, `corners` in pixels (or `outline` in metres), `roof` as `flat` or `gable`, and clues for the height: `height`, `shadow` as `[[top], [tip]]`, `photo` as `{"top", "px", "metres", "what"}`, `storeys` |
 | `trees` | `id`, `at` and `across` in pixels (or `point` and metres), `height`, `evergreen` |
 | `written` | What the last run wrote, so that the next one can replace it. Leave it alone |
+
+## The scan file
+
+`cottage scan.json`, started with `scan --template FOLDER`. It says which recordings belong to the house and where its rooms are, roughly. The `house-scan` skill says how to use it. Positions are in metres on the axes of the pictures in `cottage scan`, and sides count from 1, from the first corner to the second.
+
+| Field | Meaning |
+|---|---|
+| `recordings` | `id` and `folder` of each recording of the Stray Scanner app |
+| `meet` | Only when recordings share no picture and do not join by themselves: pairs of pictures from the folder `pictures` that were taken at about the same place, such as `["stairs/000120.jpg", "ground/004500.jpg"]` |
+| `levels` | Written by the first run: `id`, `floor`, `ceiling`. Set `cellar` to true for a cellar. `band` as `[from, to]` in height changes what the plan shows dark |
+| `rooms` of a level | `id` and rough `corners` in order around the room. `open`: sides without a wall. `near`: sides to look for only within 8 cm. `given`: sides to leave as drawn |
+| `openings` of a room | `id`, `side`, `from` and `to` along it, `kind` as `window`, `door` or `open`, `sill` and `head` above the floor of the level |
+| `tape` | Sizes taken by hand to compare with: `room`, `m`, and either `from` and `to` as two opposite sides or `what` as `height`. They change nothing |
+| `outside_wall` | Thickness of the outside walls. Otherwise 0.4 is drawn and called a guess |
+| `site` | `latitude`, `longitude` and `bearing` for the house file |
 
 ## The checklist of the plot
 

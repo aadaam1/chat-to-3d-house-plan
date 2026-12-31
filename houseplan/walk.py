@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from .drawing import cut_walls
-from .furniture import front
+from .furniture import front, stairwell
 from .house import inside
 from .model import levels
 from .scene import THIN
@@ -88,11 +88,11 @@ class Floor:
                         self.shut.append(box)
                 elif bottom < low_cut < top:
                     self.shapes.append(('', box))
+        well = stairwell(house, z)
         for b in house.boxes:
             if b['kind'] in THIN and b['kind'] != 'plant':
                 continue
-            stairwell = b['kind'] == 'stairs' and abs(b['max'][2] - z) < .4
-            if stairwell or b['min'][2] < z + 1.8 and b['max'][2] > z + .12 and b['min'][2] > z - .5:
+            if any(b is q for q in well) or b['min'][2] < z + 1.8 and b['max'][2] > z + .12 and b['min'][2] > z - .5:
                 a, c, d, e = footprint(b)
                 self.shapes.append((b['id'], np.array([(a, c), (d, c), (d, e), (a, e)], float)))
         if not self.shapes:  # an open platform, with nothing nearby to walk into

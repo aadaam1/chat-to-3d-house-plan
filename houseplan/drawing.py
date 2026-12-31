@@ -10,7 +10,7 @@ import re
 import numpy as np
 
 from .fabric import construction
-from .furniture import blocks, front, hinge, places, solid, spots
+from .furniture import blocks, front, hinge, places, solid, spots, stairwell
 from .house import inside
 from .model import COLOURS, buildings, colour, finish, levels, make_up, name_point, roof_layers, shade, shapes, sun_table
 from .scene import block, outside, prism, rotation
@@ -373,7 +373,7 @@ def drawn_furniture(paper, house, b, plain=False):
         r(0, 0, w, d)
         sink(w / 2, d * .52, min(.5, w - .1), min(.36, d - .08))
     elif kind == 'stairs':
-        n = max(3, round((b['max'][2] - b['min'][2]) / .185))
+        n = b['steps'] - 1 if b['steps'] else max(3, round((b['max'][2] - b['min'][2]) / .185))
         r(0, 0, w, d, WHITE, MID, .25, 0)
         for i in range(1, n):
             l(0, d * i / n, w, d * i / n, MID)
@@ -582,9 +582,10 @@ def plan(house, level=0, scale=100, dims=True, reach=None, hours=None, live=Fals
     for n in house.neighbours if not level else ():
         if (np.max(n['outline'], 0) > low).all() and (np.min(n['outline'], 0) < high).all():
             paper.area(n['outline'], '#e6e8e1', LINE, .24)
+    well = stairwell(house, floor)
     for b in sorted(house.boxes, key=lambda b: (b['kind'] != 'rug', b['max'][2])):
         (x, y, z0), (X, Y, _) = b['min'], b['max']
-        if z0 >= z or z0 < floor - 1 and not (b['kind'] == 'stairs' and abs(b['max'][2] - floor) < .4) or X < low[0] or x > high[0] or Y < low[1] or y > high[1]:
+        if z0 >= z or z0 < floor - 1 and not any(b is q for q in well) or X < low[0] or x > high[0] or Y < low[1] or y > high[1]:
             continue
         if b['kind']:
             drawn_furniture(paper, house, b, not shown)
@@ -1294,8 +1295,13 @@ def section(house, cut, scale=100):
         made = construction(house, r['floor_construction'] or ('floor' if r['floor'] <= ground + .6 else 'inner floor'), 'floor')['layers']
         for a, b in crossings(r['outline'], axis, at):
             z = r['floor']
+            whole = [(a, b)]
+            for q in stairwell(house, z, .1):
+                if q['min'][axis] < at < q['max'][axis]:
+                    whole = [(s, e) for p, o in whole for s, e in ((p, min(o, q['min'][1 - axis])), (max(p, q['max'][1 - axis]), o)) if e - s > .01]
             for m, d, *_ in made or [('wood', .2)]:
-                add(0, [(a, z), (b, z), (b, z - d), (a, z - d)], m)
+                for s, e in whole:
+                    add(0, [(s, z), (e, z), (e, z - d), (s, z - d)], m)
                 z -= d
             if not r['open_to_roof']:
                 top, layers = r['floor'] + r['height'], construction(house, r['roof_construction'] or 'roof', 'roof')['layers'] or [('wood', .2)]

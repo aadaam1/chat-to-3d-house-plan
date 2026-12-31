@@ -31,6 +31,7 @@ Never work a number out in your head when a command can give it. Never let a com
 | To know if a plan makes sense, or anything is strange in it. Also **always before you show a plan** | `skills/house-review/SKILL.md` |
 | To start, has a plot or is looking for one, or asks what to find out first | `skills/plot-checklist/SKILL.md` |
 | Neighbours, trees and shade from a satellite picture or photos | `skills/house-surroundings/SKILL.md` |
+| To redesign or draw a house that stands already, or has recordings from a phone with LiDAR | `skills/house-scan/SKILL.md` |
 | A 3D model with a garden, terrace, timber and stone | `skills/house-3d/SKILL.md` |
 | A beautiful PDF made for them, beyond the automatic one | `skills/house-book/SKILL.md` |
 | Rules for their country or town | `skills/local-rules/SKILL.md` |
@@ -48,6 +49,7 @@ Run them from this folder. They need Python 3.10 or newer and NumPy. PDFs and pi
 | `… review cottage.json` | Large plans, room pictures and plain facts, for judging a plan with fresh eyes |
 | `… checklist cottage.json` | What to know about the plot, what is known, and whom to ask. Works before there is a house |
 | `… around cottage.json --template` | Neighbours and trees from a picture from above |
+| `… scan cottage.json --template FOLDER` | Measured rooms from recordings of a phone with LiDAR. Needs `pip install opencv-python-headless scipy` |
 | `… draw cottage.json` | Drawings as SVG, plans as DXF, the house as IFC and OBJ, and lists of windows, rooms and areas as CSV |
 | `… place cottage.json` | Plot, local rules, units, weather |
 | `… run cottage.json` | A simulated year of light and heat |

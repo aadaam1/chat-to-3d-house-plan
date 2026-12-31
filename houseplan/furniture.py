@@ -253,8 +253,13 @@ def coats(w, d, h):
     return out
 
 
-def stairs(w, d, h):
-    """Straight steps that rise from the front to the back."""
+def stairs(w, d, h, steps=None):
+    """Straight steps that rise from the front to the back. When they were counted, the last one is the floor or landing above."""
+    if steps:
+        n = steps - 1
+        out = [(0, d * i / n, max(0, h * (n - i) / steps - .3), w, d * (i + 1) / n + .02, h * (n - i) / steps - .03, WHITE) for i in range(n)]
+        out += [(0, d * i / n, h * (n - i) / steps - .03, w, d * (i + 1) / n + .03, h * (n - i) / steps, OAK) for i in range(n)]
+        return out + [(0, 0, h * n / steps, w, .02, h, WHITE)]
     n = max(3, round(h / .185))
     out = [(0, d * i / n, max(0, h * (1 - i / n) - .3), w, d * (i + 1) / n + .02, h * (1 - i / n) - .03, WHITE) for i in range(n)]
     return out + [(0, d * i / n, h * (1 - i / n) - .03, w, d * (i + 1) / n + .03, h * (1 - i / n), OAK) for i in range(n)]
@@ -340,6 +345,24 @@ def outward(face, middle):
     return face if sum(n[i] * (sum(p[i] for p in face) / k - middle[i]) for i in range(3)) >= 0 else face[::-1]
 
 
+def stairwell(house, z, near=.4):
+    """The boxes a floor stays open above: stairs that arrive at it, and the landings and flights before them that leave too little room for a head."""
+    apart = lambda b, c: max(max(b['min'][i] - c['max'][i], c['min'][i] - b['max'][i]) for i in (0, 1))
+    thin = lambda b: b['kind'] is None and b['max'][2] - b['min'][2] < .35
+
+    def before(found):
+        for b in found:
+            start = b['min'][2] if b['kind'] == 'stairs' else b['max'][2]
+            found += [c for c in house.boxes if (c['kind'] == 'stairs' or thin(c)) and not any(c is q for q in found) and apart(b, c) < .1 and z - 2.1 < c['max'][2] < start + .02 and c['max'][2] > start - .3]
+        return found
+    arrive = [b for b in house.boxes if b['kind'] == 'stairs' and abs(b['max'][2] - z) < near]
+    if arrive:
+        return before(arrive)
+    # Steps that turn at the top are plain boards. One of them alone is a shelf.
+    last = [b for b in house.boxes if thin(b) and .1 < z - b['max'][2] < .27]
+    return next((w for w in (before([b]) for b in last) if any(b['kind'] == 'stairs' for b in w)), [])
+
+
 def front(house, b):
     """The way a piece of furniture faces. Without a choice, its back goes to the nearest wall."""
     if b['faces']:
@@ -420,7 +443,7 @@ def blocks(house, b):
     turned = way in ('east', 'west')
     w, d = (Y - y, X - x) if turned else (X - x, Y - y)
     out = []
-    pieces = KINDS[b['kind']][0](w, d, Z - z)
+    pieces = stairs(w, d, Z - z, b['steps']) if b['kind'] == 'stairs' else KINDS[b['kind']][0](w, d, Z - z)
     if b['kind'] == 'fridge' and hinge(house, b) == 'right' or b['kind'] == 'kitchen' and w > 1.5 and spots(house, b)[0] > w / 2:
         pieces = [(w - r, k, bottom, w - l, *rest) for l, k, bottom, r, *rest in pieces]
     if b['kind'] == 'stove' and flue(house, b):

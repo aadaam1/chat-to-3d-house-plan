@@ -246,7 +246,7 @@ def compare(house, local):
     for b in house.boxes:
         if b['kind'] == 'stairs':
             x, y, z = (b['max'][i] - b['min'][i] for i in range(3))
-            steps = max(2, math.ceil(z / value.get('stair_rise', .19) - 1e-6))
+            steps = b['steps'] or max(2, math.ceil(z / value.get('stair_rise', .19) - 1e-6))
             going = max(x, y) / (steps - 1)
             for key, v in (('stair_width', min(x, y)), ('stair_rise', z / steps), ('stair_going', going), ('stair_pitch', math.degrees(math.atan2(z / steps, going)))):
                 add(key, v, f'{b["id"]}, as a straight flight of {steps} steps')

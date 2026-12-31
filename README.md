@@ -32,6 +32,7 @@ If your assistant cannot fetch the repository, [download it as a ZIP](https://gi
 - **A 3D model** you can turn, cut open and stand inside, with the sun of any month and hour
 - **A checklist for the plot**, before anything is drawn: what may be built, how houses look there, slope, limits, energy rules, heating, connections and builders nearby
 - **Your surroundings**, traced from a satellite picture, with the sun your neighbours take
+- **A house that stands already**, measured from a walk through it with an iPhone or iPad that has LiDAR
 - **A check of every room**: space to cook, to pull out a chair, to get out of the bath, to walk past the bed
 - **A simulated year**: which rooms are dark, how each fares by the European daylight standard, which get too hot, what insulation or brick would change
 - **Local rules beside your sizes**, if you say where the plot is
@@ -96,6 +97,20 @@ python3 -m houseplan review cottage.json
 You get a large plan, a picture of every room, and a plain list of what stands beside what, which way each thing opens and what every window looks at. Read it yourself as well. You know how you live.
 
 ![A page of the study about the living room, with two pictures, the room cut out of the plan and what works in it](docs/rooms.jpg)
+
+## Does the house stand already?
+
+Walk through it with an iPhone Pro or iPad Pro and the free app [Stray Scanner](https://apps.apple.com/us/app/stray-scanner/id1557051662). [How to record](skills/house-scan/references/recording.md) takes two minutes to read and decides how good the plan gets.
+
+```sh
+pip install opencv-python-headless scipy
+python3 -m houseplan scan cottage.json --template "folder with the recordings"
+python3 -m houseplan scan cottage.json
+```
+
+A phone loses its way a little with every step, so a wall that is seen twice lands in two places. The library finds the places you passed more than once, bends the path until they agree, and joins the floors through the stairs. When no picture shows the same place twice, it compares the shape of the walls instead. It finds the stairs you walked and counts their steps. Your AI then looks at the pictures and says roughly what is a wall and what is a cupboard. The code measures each one, and `--house` writes the house file.
+
+It is good enough to plan a redesign. Check a few sizes with a laser, and never order a kitchen from it. The recordings show the inside of your home. They stay on your computer.
 
 ## What stands around it
 
@@ -231,6 +246,7 @@ Windows and doors keep the same number, such as W3, in every drawing, list and f
 | `rooms house.json` | Checks every room and the ways through the house. `--all` also shows what works |
 | `review house.json` | Large plans, room pictures and plain facts, for judging a plan with fresh eyes |
 | `around house.json` | Puts neighbours and trees around the house from a traced picture. `--template` starts the file, `--check` changes nothing |
+| `scan house.json` | Measures a house that stands already. `--template` starts the file, `--check` looks at the recordings, `--measure` puts the rooms on what was measured, `--house` writes the house file |
 | `furnish house.json` | Fills empty rooms. `--fresh` starts over, `--room` does one |
 | `cost house.json` | Estimates the cost from your price file |
 | `run house.json` | Simulates a year. `--quick` is for drafts |
@@ -291,11 +307,14 @@ The weather file comes with [EnergyPlus](https://github.com/NREL/EnergyPlus/tree
 
 The built-in materials and ready-made walls are typical values, not a maker's. Room checks come from common design practice and were not tested against any standard. Costs are as good as the prices you put in.
 
+Scans were tested on an invented house, where every size is known: walls came out within 1 cm, doors and windows within 3 cm and stairs within 5 cm. A real phone adds errors that this does not show, so only a laser tells you how true your own plan is.
+
 ## Known limits
 
 - The editor moves walls that run straight along the plan. Angled ones can be written in the file.
 - Local rules cover sizes only. Fire safety, energy rules and most zoning are not compared.
-- Basements are refused with a message. Floors up to 1 m below the ground work.
+- Scans give rooms, heights, doors, windows and straight stairs with landings. Steps that turn become plain boards. Roofs, sloping ceilings and outside wall thickness are still drawn by hand.
+- Basements are refused with a message. A scan writes a cellar, with its stairs, to a file of its own on the same axes. Floors up to 1 m below the ground work.
 - The editor takes measurements in metres, even when it shows feet.
 - The PDF is A3, with metric scales.
 - The IFC draws each floor inside its walls and furniture as plain boxes. Which side a window or door is hinged on is not in the house file, so it is not in the IFC either.

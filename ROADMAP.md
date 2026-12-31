@@ -21,9 +21,13 @@ Known gaps, most useful first. Each was found by using the library on real and b
 - Try the IFC in Revit and ArchiCAD. So far IfcOpenShell checked it and Blender drew it.
 - Real CAD dimensions in the DXF, which stretch with the plan. Today they are lines and text.
 
+- Scans: try houses other than the one it was made with, and compare them with sizes taken by laser. So far the exact truth is known only for an invented house.
+- Scans: sloping ceilings and roofs, steps that turn, and the thickness of outside walls from window recesses. Today they are drawn by hand.
+- Scans: people who walk through the picture. Today they have to stay out of it.
+
 ## Later
 
-- Basements, split levels and rooms under the ground.
+- Basements, split levels and rooms under the ground. A scanned cellar has its own file until then.
 - More starters: U-shape, courtyard, two storeys on an L.
 - Dragging angled walls in the editor, and entering sizes in feet.
 - Junction losses drawn one by one in place of a flat allowance.
